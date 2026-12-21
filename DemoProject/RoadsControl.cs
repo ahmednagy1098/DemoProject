@@ -23,9 +23,21 @@ namespace DemoProject
         }
         public RoadsControl()
         {
-            InitializeComponent();
-        }
 
+            InitializeComponent();
+            advancedDataGridView1.DataBindingComplete += advancedDataGridView1_DataBindingComplete;
+            advancedDataGridView1.VisibleChanged += (s, e) => HideImageColumns();
+            advancedDataGridView1.ColumnAdded += (s, e) => HideImageColumns();
+        }
+        private void HideImageColumns()
+        {
+            var grid = advancedDataGridView1;
+            foreach (string name in new[] { "contract_image", "council_of_ministers_decision_Image" })
+            {
+                if (grid.Columns.Contains(name))
+                    grid.Columns[name].Visible = false;
+            }
+        }
         private void skyButton1_Click(object sender, EventArgs e)
         {
             if (advancedDataGridView1.Rows.Count == 0)
@@ -110,6 +122,11 @@ namespace DemoProject
 
         }
 
+        private static string DateToText(DateTime d)
+        {
+            return d.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         private void skyButton3_Click(object sender, EventArgs e)
         {
 
@@ -151,7 +168,12 @@ namespace DemoProject
             // Loop through the columns and add their HeaderText or Name
             foreach (DataGridViewColumn column in advancedDataGridView1.Columns)
             {
-                checkedListBox1.Items.Add(column.HeaderText, column.Visible); // Show as checked if visible
+                if (column.Name == "contract_image" || column.Name == "council_of_ministers_decision_Image")
+                {
+                    column.Visible = false;
+                    continue;
+                }
+                checkedListBox1.Items.Add(column.HeaderText, column.Visible);
             }
         }
         public static DataTable ToDataTable<T>(List<T> items)
@@ -174,7 +196,11 @@ namespace DemoProject
                 var values = new object[properties.Length];
                 for (int i = 0; i < properties.Length; i++)
                 {
-                    values[i] = properties[i].GetValue(item, null);
+                    try { values[i] = properties[i].GetValue(item, null) ?? DBNull.Value; }
+                    catch (System.Reflection.TargetInvocationException ex) when (ex.InnerException is StrongTypingException)
+                    {
+                        values[i] = DBNull.Value; // NULL في الداتا بيز
+                    }
                 }
                 dataTable.Rows.Add(values);
             }
@@ -193,7 +219,7 @@ namespace DemoProject
             { "Toll_Booth_Count", "عدد البوابات" },
             { "contract_type", "نوع العقد" },
             { "contract_status", "حالة العقد" },
-            { "council_of_ministers_decision", "قرار مجلس الوزراء" },
+            { "council_of_ministers_decision", "حالة قرار مجلس الوزراء" },
             { "council_of_ministers_decision_Image", "صورة قرار مجلس الوزراء" },
             { "number_of_exits", "عدد المنافذ" },
             { "road_length", "طول الطريق" },
@@ -214,6 +240,7 @@ namespace DemoProject
 
         public void translateToArabic()
         {
+            advancedDataGridView1.Columns["notes"].HeaderText = "ملاحظات";
             advancedDataGridView1.Columns["council_of_ministers_decision_Date"].HeaderText = "تاريخ قرار مجلس الوزراء";
             advancedDataGridView1.Columns["franchise_Contract_Duration"].HeaderText = "مدة عقد منح الالتزام";
             advancedDataGridView1.Columns["contract_signing_date"].HeaderText = "تاريخ توقيع العقد";
@@ -224,7 +251,7 @@ namespace DemoProject
             advancedDataGridView1.Columns["Toll_Booth_Count"].HeaderText = "عدد البوابات";
             advancedDataGridView1.Columns["contract_type"].HeaderText = "نوع العقد";
             advancedDataGridView1.Columns["contract_status"].HeaderText = "حالة العقد";
-            advancedDataGridView1.Columns["council_of_ministers_decision"].HeaderText = "قرار مجلس الوزراء";
+            advancedDataGridView1.Columns["council_of_ministers_decision"].HeaderText = "حالة قرار مجلس الوزراء";
             advancedDataGridView1.Columns["council_of_ministers_decision_Image"].HeaderText = "صورة قرار مجلس الوزراء";
             advancedDataGridView1.Columns["number_of_exits"].HeaderText = "عدد المخارج";
             advancedDataGridView1.Columns["road_length"].HeaderText = "طول الطريق";
@@ -270,44 +297,9 @@ namespace DemoProject
                 TrueFunction();
                 // --- Part 1: Fetch & transform data ---
                 var query = roadsTableAdapter.GetData()
-                .OrderBy(r => int.TryParse(r.road_id, out var n) ? n : int.MaxValue)
-                .ToList();
-                var joinedList = query.ToList();
-                // Convert to DataTable
-                DataTable original = ToDataTable(joinedList);
-                // Clone & fix Date columns
-                DataTable converted = original.Clone();
-                converted.Columns["council_of_ministers_decision_Date"].DataType = typeof(DateTime);
-                converted.Columns["franchise_Contract_Duration"].DataType = typeof(DateTime);
-                converted.Columns["contract_signing_date"].DataType = typeof(DateTime);
-                foreach (DataRow row in original.Rows)
-                {
-                    var newRow = converted.NewRow();
-                    foreach (DataColumn col in original.Columns)
-                    {
-                        if (col.ColumnName == "council_of_ministers_decision_Date" ||
-                            col.ColumnName == "franchise_Contract_Duration" ||
-                            col.ColumnName == "contract_signing_date")
-                        {
-                            if (DateTime.TryParse(row[col].ToString(), out DateTime dt))
-                                newRow[col.ColumnName] = dt;
-                            else
-                                newRow[col.ColumnName] = DBNull.Value;
-                        }
-                        else
-                        {
-                            newRow[col.ColumnName] = row[col];
-                        }
-                    }
-                    converted.Rows.Add(newRow);
-                }
-                foreach (DataGridViewColumn col in advancedDataGridView1.Columns)
-                {
-                    if (col.ValueType == typeof(DateTime))
-                    {
-                        col.DefaultCellStyle.Format = "dd/MM/yyyy";
-                    }
-                }
+    .OrderBy(r => int.TryParse(r.road_id, out var n) ? n : int.MaxValue)
+    .ToList();
+                DataTable converted = ToDataTable(query);
                 // --- Part 2: Bind to UI ---
                 BindingSource bindingSource = new BindingSource();
                 bindingSource.DataSource = converted;
@@ -323,9 +315,41 @@ namespace DemoProject
                     checkBoxColumn.FalseValue = false;
                     advancedDataGridView1.Columns.Add(checkBoxColumn);
                 }
+
+                var getAccesUserFunction = accessTableAdapter.GetDataByOFAccessFunctionUserId(UserId, 4, 5);
+
+                if (getAccesUserFunction.Count == 1)
+                {
+                    if (!advancedDataGridView1.Columns.Contains("Update"))
+                    {
+                        DataGridViewButtonColumn btnUpdate = new DataGridViewButtonColumn
+                        {
+                            HeaderText = "تعديل",
+                            Name = "Update",
+                            Text = "تعديل",
+                            Tag = "Function:Edit",
+                            UseColumnTextForButtonValue = true,
+                            DisplayIndex = 0,
+                            Width = 80
+                        };
+
+                        advancedDataGridView1.Columns.Add(btnUpdate);
+                    }
+                }
+
                 advancedDataGridView1.Columns["Select"].DisplayIndex = 0;
                 // Call translations after binding
                 translateToArabic();
+                advancedDataGridView1.ReadOnly = false;
+                foreach (DataGridViewColumn c in advancedDataGridView1.Columns)
+                {
+                    if (c.Name == "road_id" || c is DataGridViewButtonColumn)
+                        c.ReadOnly = true;
+                    else
+                        c.ReadOnly = false;
+                }
+
+                ArrangeColumns();
             }
             catch (Exception ex)
             {
@@ -334,6 +358,45 @@ namespace DemoProject
             finally
             {
                 FalseFunction();
+            }
+        }
+        private void advancedDataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                string columnName = advancedDataGridView1.Columns[e.ColumnIndex].Name;
+                if (columnName == "Select")
+                    return;
+
+                string newValue = advancedDataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value?.ToString();
+                string road_id = advancedDataGridView1.Rows[e.RowIndex].Cells["road_id"].Value?.ToString();
+
+                if (string.IsNullOrEmpty(road_id)) return;
+
+                // Get the specific row(s) from adapter
+                var table = roadsTableAdapter.GetDataByID(road_id);
+
+                if (table.Rows.Count > 0)
+                {
+                    var row = table[0]; // get the first row
+
+                    // Update the field value
+                    if (string.IsNullOrEmpty(newValue))
+                        row[columnName] = DBNull.Value;
+                    else
+                        row[columnName] = newValue;
+
+                    // Save back to database
+                    roadsTableAdapter.Update(row);
+                }
+                else
+                {
+                    MessageBox.Show("لم يتم التسجيل بشكل صحيح");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("حدث خطأ أثناء الحفظ: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         Dictionary<string, bool> pageAccess = new Dictionary<string, bool>();
@@ -411,7 +474,7 @@ namespace DemoProject
                 }
             }
 
-            rowCountLabel.Text = $"عدد الصفوف: {count}";
+            rowCountLabel.Text = $"عدد الطرق: {count}";
         }
 
         private void PositionHeaderButton()
@@ -484,9 +547,78 @@ namespace DemoProject
                     }
                 }
             }
+            ArrangeColumns();
             ApplyPermissions(this);
         }
 
+        private void ArrangeColumns()
+        {
+            // الترتيب المطلوب (بعد اسم الطريق)
+            string[] order =
+            {
+               "Select",
+               "Update",
+               "road_id",
+               "road_name",
+               "contract_type",                   // نوع العقد
+               "contract_signing_date",           // تاريخ توقيع العقد
+               "nature_of_operation",             // طبيعة التشغيل
+               "contract_status",                 // حالة العقد
+               "council_of_ministers_decision",   // قرار مجلس الوزراء
+               "council_of_ministers_decision_Date", // تابع القرار (تاريخ القرار)
+               "contract_duration",               // مدة العقد
+               "contract_end_date",               // تاريخ انتهاء العقد
+               "company_percentage",              // نسبة الشركة
+               "road_authority_percentage",       // نسبة الهيئة
+               "Description_of_the_route_from",   // وصف الطريق من
+               "Description_of_the_route_to",     // وصف الطريق إلى
+               "Toll_Booth_Count",                // عدد البوابات
+               "additional_gates",                // بوابات إضافية
+               "road_length",                     // طول الطريق
+               "road_length_including_branches",  // طول الطريق بالروافد
+               "number_of_operation_staff"        // قوة التشغيل
+            };
+
+            var grid = advancedDataGridView1;
+            int index = 0;
+
+            // 1) الأعمدة المطلوبة بالترتيب
+            foreach (string name in order)
+            {
+                if (grid.Columns.Contains(name))
+                    grid.Columns[name].DisplayIndex = index++;
+            }
+
+            // 2) أي أعمدة تانية (غير الملاحظات) في الآخر
+            foreach (DataGridViewColumn col in grid.Columns.Cast<DataGridViewColumn>()
+                         .OrderBy(c => c.DisplayIndex).ToList())
+            {
+                if (col.Name == "notes" || order.Contains(col.Name)) continue;
+                col.DisplayIndex = index++;
+            }
+
+            // 3) الملاحظات آخر حاجة
+            if (grid.Columns.Contains("notes"))
+                grid.Columns["notes"].DisplayIndex = index;
+            // إخفاء أعمدة الصور
+            HideImageColumns();
+        }
+
+        private bool _arranging = false;
+
+        private void advancedDataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (_arranging) return;
+            _arranging = true;
+            try
+            {
+                ArrangeColumns();
+            }
+            finally
+            {
+                _arranging = false;
+            }
+        }
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -512,6 +644,8 @@ namespace DemoProject
                     // Update all DataGridView columns visibility
                     foreach (DataGridViewColumn column in advancedDataGridView1.Columns)
                     {
+                        if (column.Name == "contract_image" || column.Name == "council_of_ministers_decision_Image")
+                            continue;
                         column.Visible = checkAll;
                     }
 
@@ -588,7 +722,7 @@ namespace DemoProject
             if (string.IsNullOrWhiteSpace(council_of_ministers_decision_TB.Text))
             {
                 council_of_ministers_decision_Error.Visible = true;
-                contract_signing_date_TB.Focus();
+                council_of_ministers_decision_TB.Focus();
                 hasError = true;
             }
 
@@ -652,25 +786,26 @@ namespace DemoProject
                         "No Type",
                         "No Status",
                         council_of_ministers_decision_TB.Text,
-                        DateTime.Now,// NO Date to store so it store defult time now
-                        contract_signing_date_TB.Value,
-                        franchise_Contract_Duration_TB.Value,
+                        DateToText(DateTime.Now),// NO Date to store so it store defult time now
+                        StartDate_TB.Text,
+                        Duration_TB.Text,
                         number_of_exits_TB.Text,
                         road_length_TB.Text,
                         road_length_including_branches_TB.Text,
                         number_of_operation_staff_TB.Text,
                         company_percentage_TB.Text,
                         road_authority_percentage_TB.Text,
-                        approvalFiles.TryGetValue("contract_type_COB", out var filePathcontract) ? filePathcontract.ToString() : "",
-                        approvalFiles.TryGetValue("council_of_ministers_decision_TB", out var filePathdecision) ? filePathdecision.ToString() : "",
+                        GetFilesString("contract_type_COB"),
+GetFilesString("council_of_ministers_decision_TB"),
                         Duration_Contract_TB.Text,
-                        franchise_Contract_Duration_TB.Value,
-                        nature_TB.Text,
+                        EndDate_TB.Text,
+                        natural_TB.Text,
                         Companyresp_TB.Text,
                         additional_TB.Text,                
                         Ways_Right_TB.Text,
                         DescRouteFrom_TB.Text,
-                        DescRouteTo_TB.Text
+                        DescRouteTo_TB.Text,
+                        ""
                         );
                     LoadRoadsData();
                     ShowAlert("تمت العملية بنجاح", AlertForm.AlertType.Success);
@@ -686,9 +821,9 @@ namespace DemoProject
                     number_of_operation_staff_TB.Text="";
                     company_percentage_TB.Text="";
                     road_authority_percentage_TB.Text="";
-                    approvalFiles = null;
+                    approvalFiles = new Dictionary<string, List<string>>();
                     Duration_Contract_TB.Text="";
-                    nature_TB.Text="";
+                    natural_TB.Text="";
                     Companyresp_TB.Text="";
                     additional_TB.Text="";
                     Ways_Right_TB.Text="";
@@ -708,25 +843,27 @@ namespace DemoProject
                       "No Type",
                       "No Status",
                       "...",
-                      DateTime.Now,// NO Date to store so it store defult time now
-                      contract_signing_date_TB.Value,
-                      franchise_Contract_Duration_TB.Value,
+                      DateToText(DateTime.Now),// NO Date to store so it store defult time now
+                      StartDate_TB.Text,
+                      Duration_TB.Text,
                       "...",
                       "...",
                       "...",
                       number_of_operation_staff_TB.Text,
                       company_percentage_TB.Text,
                       road_authority_percentage_TB.Text,
-                      approvalFiles.TryGetValue("contract_type_COB", out var filePathcontract) ? filePathcontract.ToString() : "",
+                      GetFilesString("contract_type_COB"),
                       "...", 
                       Duration_Contract_TB.Text,
-                      franchise_Contract_Duration_TB.Value,
+                      EndDate_TB.Text,
                       "...",
                       Companyresp_TB.Text,
                       "...",
                       "...",
                       "...",
-                      "..."
+                      "...",
+                      ""
+
                       );
                     Road_Name_TB.Text = "";
                     Toll_Bath_Count_TB.Text = "";
@@ -739,9 +876,9 @@ namespace DemoProject
                     number_of_operation_staff_TB.Text = "";
                     company_percentage_TB.Text = "";
                     road_authority_percentage_TB.Text = "";
-                    approvalFiles = null;
+                    approvalFiles = new Dictionary<string, List<string>>();
                     Duration_Contract_TB.Text = "";
-                    nature_TB.Text = "";
+                    natural_TB.Text = "";
                     Companyresp_TB.Text = "";
                     additional_TB.Text = "";
                     Ways_Right_TB.Text = "";
@@ -761,8 +898,8 @@ namespace DemoProject
             Toll_Bath_Count_TB.Enabled = Checked;
             Toll_Bath_Count_TB.Text = "...";
 
-            nature_TB.Enabled = Checked;
-            nature_TB.Text = "...";
+            natural_TB.Enabled = Checked;
+            natural_TB.Text = "...";
 
             additional_TB.Enabled = Checked;
             additional_TB.Text = "...";
@@ -1250,19 +1387,38 @@ namespace DemoProject
         {
             try
             {
-                if (File.Exists(filePath))
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+                if (string.IsNullOrWhiteSpace(filePath))
+                {
+                    ShowAlert("المسار فارغ", AlertForm.AlertType.Error);
+                    return;
+                }
+
+                string finalPath = filePath;
+
+                if (!File.Exists(finalPath))
+                {
+                    if (filePath.StartsWith(@"D:\sho8l\", StringComparison.OrdinalIgnoreCase))
+                        finalPath = @"Z:\" + filePath.Substring(@"D:\sho8l\".Length);
+                    else if (filePath.StartsWith(@"Z:\", StringComparison.OrdinalIgnoreCase))
+                        finalPath = @"D:\sho8l\" + filePath.Substring(3);
+                }
+
+                if (File.Exists(finalPath))
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
                     {
-                        FileName = filePath,
-                        UseShellExecute = true // ensures it opens with default app
+                        FileName = finalPath,
+                        UseShellExecute = true
                     });
+                }
                 else
-                    ShowAlert(filePath + "الملف غير موجود", AlertForm.AlertType.Error);
+                {
+                    ShowAlert("الملف غير موجود في أي مسار متاح", AlertForm.AlertType.Error);
+                }
             }
             catch (Exception ex)
             {
                 ShowAlert("فشل فتح الملف\n" + ex.Message, AlertForm.AlertType.Error);
-                //MessageBox.Show("Failed to open file:\n" + ex.Message);
             }
         }
         private bool IsImageFile(string filePath)
@@ -1371,12 +1527,8 @@ namespace DemoProject
                 return;
             }
 
-            string filePathcouncil = (approvalFiles != null && approvalFiles.Count > 0)
-                           ? approvalFiles["council_of_ministers_decision_TB"].ToString()
-                           : "";
-            string filePathContract = (approvalFiles != null && approvalFiles.Count > 0)
-                           ? approvalFiles["contract_type_COB"].ToString()
-                           : "";
+            string filePathcouncil = GetFilesString("council_of_ministers_decision_TB");
+            string filePathContract = GetFilesString("contract_type_COB");
 
             this.roadsTableAdapter.UpdateQuery(
                 Road_Name_TB.Text,
@@ -1386,9 +1538,9 @@ namespace DemoProject
                 "No type",
                 "Not status",
                 council_of_ministers_decision_TB.Text,
-                contract_signing_date_TB.Value.ToString(),
-                contract_signing_date_TB.Value.ToString(),
-                franchise_Contract_Duration_TB.Value.ToString(),
+x.First()["council_of_ministers_decision_Date"] == DBNull.Value ? "" : x.First()["council_of_ministers_decision_Date"].ToString(),
+StartDate_TB.Text,
+                Duration_TB.Text,
                 number_of_exits_TB.Text,
                 road_length_TB.Text,
                 road_length_including_branches_TB.Text,
@@ -1402,8 +1554,8 @@ namespace DemoProject
                 additional_TB.Text,
                 Companyresp_TB.Text,
                 Duration_Contract_TB.Text,
-                franchise_Contract_Duration_TB.Value.ToString(),
-                nature_TB.Text,
+                EndDate_TB.Text,
+                natural_TB.Text,
                 Ways_Right_TB.Text,
                 serial_number_TB.Text
                 );
@@ -1421,9 +1573,9 @@ namespace DemoProject
             number_of_operation_staff_TB.Text = "";
             company_percentage_TB.Text = "";
             road_authority_percentage_TB.Text = "";
-            approvalFiles = null;
+            approvalFiles = new Dictionary<string, List<string>>();
             Duration_Contract_TB.Text = "";
-            nature_TB.Text = "";
+            natural_TB.Text = "";
             Companyresp_TB.Text = "";
             additional_TB.Text = "";
             Ways_Right_TB.Text = "";
@@ -1606,8 +1758,7 @@ namespace DemoProject
         //}
         private void skyButton4_Click(object sender, EventArgs e)
         {
-            reportViewer1.Visible = true;
-            reportViewer1.LocalReport.DataSources.Clear();
+
             DataTable original = ((DataView)((BindingSource)advancedDataGridView1.DataSource).List).ToTable();
             DataTable filtered = new DataTable();
             foreach (string headerText in checkedListBox1.CheckedItems)
@@ -1636,13 +1787,8 @@ namespace DemoProject
 
             using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(rdlc)))
             {
-                reportViewer1.LocalReport.LoadReportDefinition(stream);
             }
 
-            reportViewer1.LocalReport.DataSources.Clear();
-            reportViewer1.LocalReport.DataSources.Add(
-                new Microsoft.Reporting.WinForms.ReportDataSource("DataSet2", filtered));//change this data set to new one
-            reportViewer1.RefreshReport();
         }
         private string GenerateDynamicRDLC(DataTable dt)
         {
@@ -1674,9 +1820,9 @@ namespace DemoProject
             number_of_operation_staff_TB.Text = "";
             company_percentage_TB.Text = "";
             road_authority_percentage_TB.Text = "";
-            approvalFiles = null;
+            approvalFiles = new Dictionary<string, List<string>>();
             Duration_Contract_TB.Text = "";
-            nature_TB.Text = "";
+            natural_TB.Text = "";
             Companyresp_TB.Text = "";
             additional_TB.Text = "";
             Ways_Right_TB.Text = "";
@@ -1731,6 +1877,63 @@ namespace DemoProject
 
         private void advancedDataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            {
+                string colName = advancedDataGridView1.Columns[e.ColumnIndex].Name;
+
+                if (colName == "Update")
+                {
+                    string serial = advancedDataGridView1.Rows[e.RowIndex].Cells["road_id"].Value?.ToString();
+                    if (!string.IsNullOrWhiteSpace(serial))
+                    {
+                        Update_Radio.Checked = true;           // الأول، عشان ده بيفضّي الحقول
+                        serial_number_TB.Text = serial;
+                        LoadRoadsDataFromViewUpdate(serial);
+                        guna2TabControl1.SelectedTab = tabPage4;
+                    }
+                    return;
+                }
+
+                if (colName == "contract_status")
+                {
+                    string p = advancedDataGridView1.Rows[e.RowIndex].Cells["contract_image"].Value?.ToString();
+                    OpenFilesFromCell(p);
+                    return;
+                }
+
+                if (colName == "council_of_ministers_decision")
+                {
+                    string p = advancedDataGridView1.Rows[e.RowIndex].Cells["council_of_ministers_decision_Image"].Value?.ToString();
+                    OpenFilesFromCell(p);
+                    return;
+                }
+            }
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            {
+                string colName = advancedDataGridView1.Columns[e.ColumnIndex].Name;
+
+                if (colName == "contract_status")
+                {
+                    string p = advancedDataGridView1.Rows[e.RowIndex].Cells["contract_image"].Value?.ToString();
+                    OpenFilesFromCell(p);
+                    return;
+                }
+
+                if (colName == "council_of_ministers_decision")
+                {
+                    string p = advancedDataGridView1.Rows[e.RowIndex].Cells["council_of_ministers_decision_Image"].Value?.ToString();
+                    OpenFilesFromCell(p);
+                    return;
+                }
+            }
+
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 &&
+        advancedDataGridView1.Columns[e.ColumnIndex].Name == "contract_status")
+            {
+                string p = advancedDataGridView1.Rows[e.RowIndex].Cells["contract_image"].Value?.ToString();
+                OpenFilesFromCell(p);
+                return;
+            }
             if (Update_Radio.Checked) {
                 if (e.RowIndex >= 0)
                 {
@@ -1751,11 +1954,17 @@ namespace DemoProject
             {
                 Error_Serial.Visible = false;
             }
+            ClearForm();   // <-- جديد
             var x = this.roadsTableAdapter.GetDataByID(serial_number_TB.Text);
+            if (x == null || x.Count == 0)
+            {
+                return;    // مفيش بيانات: الحقول اتفضّت خلاص
+            }
             if (x == null || x.Count == 0)
             {
                 // No data found — clear all fields
                 // serial_number_TB.Text = "";
+                StartDate_TB.Text = ""; EndDate_TB.Text = ""; Duration_TB.Text = "";
                 Road_Name_TB.Text = "";
                 Toll_Bath_Count_TB.Text = "";
                 Administrative_Affiliation_TB.Text = "";
@@ -1788,41 +1997,72 @@ namespace DemoProject
             DescRouteFrom_TB.Text = x.First().Description_of_the_route_from;
             Ways_Right_TB.Text = x.First().right_of_way;
             Duration_Contract_TB.Text = x.First().contract_duration;
-            nature_TB.Text = x.First().nature_of_operation;
+            natural_TB.Text = x.First().nature_of_operation;
             additional_TB.Text = x.First().additional_gates;
             road_length_including_branches_TB.Text = x.First().road_length_including_branches;
+            var r0 = x.First();
+            StartDate_TB.Text = r0["contract_signing_date"] == DBNull.Value ? "" : r0["contract_signing_date"].ToString();
+            EndDate_TB.Text = r0["contract_end_date"] == DBNull.Value ? "" : r0["contract_end_date"].ToString();
+            Duration_TB.Text = r0["franchise_Contract_Duration"] == DBNull.Value ? "" : r0["franchise_Contract_Duration"].ToString();
+            approvalFiles = new Dictionary<string, List<string>>();
+            flowLayoutPanel1.Controls.Clear();
+            flowLayoutPanel2.Controls.Clear();
+
             string filePathContract = x.First().contract_image?.ToString();
             string filePathCouncil = x.First().council_of_ministers_decision_Image?.ToString();
+
             if (!string.IsNullOrWhiteSpace(filePathContract))
             {
-                string contractFileName = Path.GetFileName(filePathContract);
-
-                if (!approvalFiles.ContainsKey(filePathContract))
+                approvalFiles["contract_type_COB"] = new List<string>();
+                foreach (var p in filePathContract.Split(new[] { " , " }, StringSplitOptions.RemoveEmptyEntries))
                 {
-                    approvalFiles["contract_type_COB"] = new List<string>();
-                    approvalFiles["contract_type_COB"].Add(filePathContract);
+                    approvalFiles["contract_type_COB"].Add(p.Trim());
+                    AddFileIconToPanel(p.Trim(), Path.GetFileName(p.Trim()), "contract_type_COB");
                 }
-                AddFileIconToPanel(filePathContract, contractFileName, "contract_type_COB");
             }
 
-            // Add council_of_ministers_decision_Image to panel 2
             if (!string.IsNullOrWhiteSpace(filePathCouncil))
             {
-                string councilFileName = Path.GetFileName(filePathCouncil);
-
-                if (!approvalFiles.ContainsKey(filePathCouncil))
+                approvalFiles["council_of_ministers_decision_TB"] = new List<string>();
+                foreach (var p in filePathCouncil.Split(new[] { " , " }, StringSplitOptions.RemoveEmptyEntries))
                 {
-                    approvalFiles["council_of_ministers_decision_TB"] = new List<string>();
-                    approvalFiles["council_of_ministers_decision_TB"].Add(filePathCouncil);
-
+                    approvalFiles["council_of_ministers_decision_TB"].Add(p.Trim());
+                    AddFileIconToPanel(p.Trim(), Path.GetFileName(p.Trim()), "council_of_ministers_decision_TB");
                 }
-                AddFileIconToPanel(filePathCouncil, councilFileName, "council_of_ministers_decision_TB");
             }
         }
 
         private void advancedDataGridView1_Scroll(object sender, ScrollEventArgs e)
         {
             advancedDataGridView1.Invalidate();
+        }
+
+        private void ClearForm()
+        {
+            Road_Name_TB.Text = "";
+            Toll_Bath_Count_TB.Text = "";
+            Administrative_Affiliation_TB.Text = "";
+            Financial_Affiliation_TB.Text = "";
+            council_of_ministers_decision_TB.Text = "";
+            number_of_exits_TB.Text = "";
+            road_length_TB.Text = "";
+            road_length_including_branches_TB.Text = "";
+            number_of_operation_staff_TB.Text = "";
+            company_percentage_TB.Text = "";
+            road_authority_percentage_TB.Text = "";
+            Duration_Contract_TB.Text = "";
+            natural_TB.Text = "";
+            Companyresp_TB.Text = "";
+            additional_TB.Text = "";
+            Ways_Right_TB.Text = "";
+            DescRouteFrom_TB.Text = "";
+            DescRouteTo_TB.Text = "";
+            StartDate_TB.Text = "";
+            EndDate_TB.Text = "";
+            Duration_TB.Text = "";
+            approvalFiles = new Dictionary<string, List<string>>();
+            flowLayoutPanel1.Controls.Clear();
+            flowLayoutPanel2.Controls.Clear();
         }
 
         private void guna2CircleButton2_Click(object sender, EventArgs e)
@@ -1842,27 +2082,8 @@ namespace DemoProject
             GenerativePanalFlow();
             ApplyGuna2StyleToGrid(advancedDataGridView1);
             LoadColumnsIntoCheckedListBox();
-            Road_Name_TB.Text = "";
-            Toll_Bath_Count_TB.Text = "";
-            Administrative_Affiliation_TB.Text = "";
-            Financial_Affiliation_TB.Text = "";
-            council_of_ministers_decision_TB.Text = "";
-            number_of_exits_TB.Text = "";
-            road_length_TB.Text = "";
-            road_length_including_branches_TB.Text = "";
-            number_of_operation_staff_TB.Text = "";
-            company_percentage_TB.Text = "";
-            road_authority_percentage_TB.Text = "";
-            approvalFiles = null;
-            Duration_Contract_TB.Text = "";
-            nature_TB.Text = "";
-            Companyresp_TB.Text = "";
-            additional_TB.Text = "";
-            Ways_Right_TB.Text = "";
-            DescRouteFrom_TB.Text = "";
-            DescRouteTo_TB.Text = "";
-            flowLayoutPanel1.Controls.Clear();
-            flowLayoutPanel2.Controls.Clear();
+            ClearForm();
+            serial_number_TB.Text = "";
 
         }
 
@@ -1874,6 +2095,50 @@ namespace DemoProject
             {
                 e.Cancel = false;
             }
+        }
+
+
+        private string GetFilesString(string key)
+        {
+            if (approvalFiles != null && approvalFiles.TryGetValue(key, out var list) && list != null)
+                return string.Join(" , ", list);
+            return "";
+        }
+
+        private void OpenFilesFromCell(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                ShowAlert("الملف غير موجود أو المسار فارغ", AlertForm.AlertType.Warning);
+                return;
+            }
+
+            string[] files = value.Split(new[] { " , " }, StringSplitOptions.RemoveEmptyEntries)
+                                 .Select(x => x.Trim()).ToArray();
+
+            if (files.Length == 1)
+            {
+                OpenFile(files[0]);
+                return;
+            }
+
+            Form popup = new Form
+            {
+                Text = "اختر ملفًا لفتحه",
+                StartPosition = FormStartPosition.CenterParent,
+                Size = new Size(500, 300),
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                RightToLeft = RightToLeft.Yes,
+                RightToLeftLayout = true
+            };
+            ListBox list = new ListBox { Dock = DockStyle.Fill, Font = new System.Drawing.Font("Segoe UI", 11) };
+            foreach (var f in files) list.Items.Add(f);
+            list.DoubleClick += (s, ev) =>
+            {
+                if (list.SelectedItem != null) { OpenFile(list.SelectedItem.ToString()); popup.Close(); }
+            };
+            popup.Controls.Add(list);
+            popup.ShowDialog(this);
         }
     }
 }

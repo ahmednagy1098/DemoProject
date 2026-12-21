@@ -253,6 +253,8 @@
             this.getFullProjectDataTableAdapter = new DemoProject.DATABASE2DataSetTableAdapters.GetFullProjectDataTableAdapter();
             this.notepageBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.note_pageTableAdapter = new DemoProject.DATABASE2DataSetTableAdapters.Note_pageTableAdapter();
+            this.dungeonLabel29 = new ReaLTaiizor.Controls.DungeonLabel();
+            this.Transaction_date_TB = new Guna.UI2.WinForms.Guna2TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox2)).BeginInit();
             this.tabPage2.SuspendLayout();
@@ -1812,6 +1814,8 @@
             // guna2Panel2
             // 
             this.guna2Panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.guna2Panel2.Controls.Add(this.dungeonLabel29);
+            this.guna2Panel2.Controls.Add(this.Transaction_date_TB);
             this.guna2Panel2.Controls.Add(this.Reconciliation_Form_Stamp_TB);
             this.guna2Panel2.Controls.Add(this.dungeonLabel27);
             this.guna2Panel2.Controls.Add(this.Model8_date_TB);
@@ -3855,6 +3859,45 @@
             // 
             this.note_pageTableAdapter.ClearBeforeFill = true;
             // 
+            // dungeonLabel29
+            // 
+            this.dungeonLabel29.AutoSize = true;
+            this.dungeonLabel29.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel29.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.dungeonLabel29.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
+            this.dungeonLabel29.Location = new System.Drawing.Point(16, 464);
+            this.dungeonLabel29.Name = "dungeonLabel29";
+            this.dungeonLabel29.Size = new System.Drawing.Size(170, 20);
+            this.dungeonLabel29.TabIndex = 125;
+            this.dungeonLabel29.Text = "نهاية تاريخ رخصة التشغيل";
+            this.dungeonLabel29.UseWaitCursor = true;
+            this.dungeonLabel29.Visible = false;
+            // 
+            // Transaction_date_TB
+            // 
+            this.Transaction_date_TB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.Transaction_date_TB.Animated = true;
+            this.Transaction_date_TB.AutoRoundedCorners = true;
+            this.Transaction_date_TB.BorderRadius = 13;
+            this.Transaction_date_TB.Cursor = System.Windows.Forms.Cursors.WaitCursor;
+            this.Transaction_date_TB.DefaultText = "";
+            this.Transaction_date_TB.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.Transaction_date_TB.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.Transaction_date_TB.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.Transaction_date_TB.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.Transaction_date_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.Transaction_date_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Transaction_date_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.Transaction_date_TB.Location = new System.Drawing.Point(-7, 487);
+            this.Transaction_date_TB.Name = "Transaction_date_TB";
+            this.Transaction_date_TB.PlaceholderText = "هنا يتم ادخال نهاية تاريخ رخصة تشغيل";
+            this.Transaction_date_TB.SelectedText = "";
+            this.Transaction_date_TB.Size = new System.Drawing.Size(209, 29);
+            this.Transaction_date_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
+            this.Transaction_date_TB.TabIndex = 126;
+            this.Transaction_date_TB.UseWaitCursor = true;
+            this.Transaction_date_TB.Visible = false;
+            // 
             // ProjectsControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -4157,5 +4200,7 @@
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel28;
         private Guna.UI2.WinForms.Guna2TextBox License_Number_TB;
         private Guna.UI2.WinForms.Guna2TextBox Reconciliation_Form_Stamp_TB;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel29;
+        private Guna.UI2.WinForms.Guna2TextBox Transaction_date_TB;
     }
 }

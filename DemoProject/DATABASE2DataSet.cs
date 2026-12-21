@@ -4,6 +4,9 @@
 
     partial class DATABASE2DataSet
     {
+        partial class roadsDataTable
+        {
+        }
     }
 }
 

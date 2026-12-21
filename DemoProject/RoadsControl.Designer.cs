@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RoadsControl));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.guna2CirclePictureBox2 = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.guna2TextBox2 = new Guna.UI2.WinForms.Guna2TextBox();
             this.guna2CirclePictureBox1 = new Guna.UI2.WinForms.Guna2CirclePictureBox();
@@ -101,10 +101,8 @@
             this.guna2CirclePictureBox4 = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.dungeonLabel21 = new ReaLTaiizor.Controls.DungeonLabel();
             this.additional_TB = new Guna.UI2.WinForms.Guna2TextBox();
-            this.nature_TB = new Guna.UI2.WinForms.Guna2TextBox();
+            this.natural_TB = new Guna.UI2.WinForms.Guna2TextBox();
             this.Duration_Contract_TB = new Guna.UI2.WinForms.Guna2TextBox();
-            this.franchise_Contract_Duration_TB = new Guna.UI2.WinForms.Guna2DateTimePicker();
-            this.contract_signing_date_TB = new Guna.UI2.WinForms.Guna2DateTimePicker();
             this.Error_contract_type = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.Error_contract_status = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.Error_Financial = new Guna.UI2.WinForms.Guna2CirclePictureBox();
@@ -127,8 +125,6 @@
             this.Toll_Bath_Count_TB = new Guna.UI2.WinForms.Guna2TextBox();
             this.Administrative_Affiliation_TB = new Guna.UI2.WinForms.Guna2TextBox();
             this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.Update_Radio = new Guna.UI2.WinForms.Guna2RadioButton();
             this.Add_Radio = new Guna.UI2.WinForms.Guna2RadioButton();
             this.guna2Button3 = new Guna.UI2.WinForms.Guna2Button();
@@ -157,6 +153,10 @@
             this.pagesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.pagesTableAdapter = new DemoProject.DATABASE2DataSetTableAdapters.pagesTableAdapter();
             this.guna2CircleButton2 = new Guna.UI2.WinForms.Guna2CircleButton();
+            this.StartDate_TB = new Guna.UI2.WinForms.Guna2TextBox();
+            this.EndDate_TB = new Guna.UI2.WinForms.Guna2TextBox();
+            this.Duration_TB = new Guna.UI2.WinForms.Guna2TextBox();
+            this.dungeonLabel22 = new ReaLTaiizor.Controls.DungeonLabel();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox1)).BeginInit();
             this.guna2TabControl1.SuspendLayout();
@@ -188,7 +188,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.Error_Toll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Error_road)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Error_Serial)).BeginInit();
-            this.tabPage1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dATABASE2DataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.accessBindingSource)).BeginInit();
@@ -263,7 +262,6 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.guna2TabControl1.Controls.Add(this.tabPage5);
             this.guna2TabControl1.Controls.Add(this.tabPage4);
-            this.guna2TabControl1.Controls.Add(this.tabPage1);
             this.guna2TabControl1.ItemSize = new System.Drawing.Size(235, 40);
             this.guna2TabControl1.Location = new System.Drawing.Point(3, 155);
             this.guna2TabControl1.Name = "guna2TabControl1";
@@ -311,9 +309,9 @@
             // 
             this.guna2Panel4.Controls.Add(this.rowCountLabel);
             this.guna2Panel4.Dock = System.Windows.Forms.DockStyle.Right;
-            this.guna2Panel4.Location = new System.Drawing.Point(207, 219);
+            this.guna2Panel4.Location = new System.Drawing.Point(207, 494);
             this.guna2Panel4.Name = "guna2Panel4";
-            this.guna2Panel4.Size = new System.Drawing.Size(220, 311);
+            this.guna2Panel4.Size = new System.Drawing.Size(220, 36);
             this.guna2Panel4.TabIndex = 39;
             // 
             // rowCountLabel
@@ -322,7 +320,7 @@
             this.rowCountLabel.BackColor = System.Drawing.Color.Transparent;
             this.rowCountLabel.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rowCountLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.rowCountLabel.Location = new System.Drawing.Point(42, 10);
+            this.rowCountLabel.Location = new System.Drawing.Point(50, 73);
             this.rowCountLabel.Name = "rowCountLabel";
             this.rowCountLabel.Size = new System.Drawing.Size(102, 30);
             this.rowCountLabel.TabIndex = 37;
@@ -339,9 +337,9 @@
             this.guna2Panel3.Controls.Add(this.skyButton1);
             this.guna2Panel3.Controls.Add(this.skyButton2);
             this.guna2Panel3.Dock = System.Windows.Forms.DockStyle.Right;
-            this.guna2Panel3.Location = new System.Drawing.Point(427, 219);
+            this.guna2Panel3.Location = new System.Drawing.Point(427, 494);
             this.guna2Panel3.Name = "guna2Panel3";
-            this.guna2Panel3.Size = new System.Drawing.Size(317, 311);
+            this.guna2Panel3.Size = new System.Drawing.Size(317, 36);
             this.guna2Panel3.TabIndex = 4;
             // 
             // nightLabel11
@@ -390,6 +388,7 @@
             this.guna2PictureBox2.Size = new System.Drawing.Size(25, 27);
             this.guna2PictureBox2.TabIndex = 59;
             this.guna2PictureBox2.TabStop = false;
+            this.guna2PictureBox2.Visible = false;
             // 
             // guna2CirclePictureBox3
             // 
@@ -402,6 +401,7 @@
             this.guna2CirclePictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.guna2CirclePictureBox3.TabIndex = 58;
             this.guna2CirclePictureBox3.TabStop = false;
+            this.guna2CirclePictureBox3.Visible = false;
             // 
             // guna2CirclePictureBox6
             // 
@@ -451,6 +451,7 @@
             this.skyButton3.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.skyButton3.TabIndex = 55;
             this.skyButton3.Text = "Word";
+            this.skyButton3.Visible = false;
             this.skyButton3.Click += new System.EventHandler(this.skyButton3_Click_1);
             // 
             // skyButton1
@@ -489,6 +490,7 @@
             this.skyButton1.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.skyButton1.TabIndex = 52;
             this.skyButton1.Text = "PDF";
+            this.skyButton1.Visible = false;
             this.skyButton1.Click += new System.EventHandler(this.skyButton1_Click);
             // 
             // skyButton2
@@ -534,9 +536,9 @@
             this.guna2Panel1.Controls.Add(this.checkedListBox1);
             this.guna2Panel1.Controls.Add(this.nightLabel4);
             this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.guna2Panel1.Location = new System.Drawing.Point(744, 219);
+            this.guna2Panel1.Location = new System.Drawing.Point(744, 494);
             this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(429, 311);
+            this.guna2Panel1.Size = new System.Drawing.Size(429, 36);
             this.guna2Panel1.TabIndex = 1;
             // 
             // checkedListBox1
@@ -565,14 +567,14 @@
             // advancedDataGridView1
             // 
             this.advancedDataGridView1.AllowUserToOrderColumns = true;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.advancedDataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.advancedDataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.advancedDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.advancedDataGridView1.Dock = System.Windows.Forms.DockStyle.Top;
             this.advancedDataGridView1.FilterAndSortEnabled = true;
@@ -581,13 +583,14 @@
             this.advancedDataGridView1.MaxFilterButtonImageHeight = 23;
             this.advancedDataGridView1.Name = "advancedDataGridView1";
             this.advancedDataGridView1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.advancedDataGridView1.Size = new System.Drawing.Size(1170, 216);
+            this.advancedDataGridView1.Size = new System.Drawing.Size(1170, 491);
             this.advancedDataGridView1.SortStringChangedInvokeBeforeDatasourceUpdate = true;
             this.advancedDataGridView1.TabIndex = 0;
             this.advancedDataGridView1.SortStringChanged += new System.EventHandler<Zuby.ADGV.AdvancedDataGridView.SortEventArgs>(this.advancedDataGridView1_SortStringChanged);
             this.advancedDataGridView1.FilterStringChanged += new System.EventHandler<Zuby.ADGV.AdvancedDataGridView.FilterEventArgs>(this.advancedDataGridView1_FilterStringChanged);
             this.advancedDataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.advancedDataGridView1_CellClick);
             this.advancedDataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.advancedDataGridView1_CellContentClick);
+            this.advancedDataGridView1.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.advancedDataGridView1_CellEndEdit);
             this.advancedDataGridView1.Scroll += new System.Windows.Forms.ScrollEventHandler(this.advancedDataGridView1_Scroll);
             // 
             // tabPage4
@@ -603,6 +606,7 @@
             this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage4.Size = new System.Drawing.Size(1176, 533);
             this.tabPage4.TabIndex = 3;
+            this.tabPage4.Text = "تعديل";
             this.tabPage4.UseVisualStyleBackColor = true;
             this.tabPage4.Click += new System.EventHandler(this.tabPage4_Click);
             // 
@@ -1351,13 +1355,15 @@
             // guna2Panel2
             // 
             this.guna2Panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.guna2Panel2.Controls.Add(this.Duration_TB);
+            this.guna2Panel2.Controls.Add(this.dungeonLabel22);
+            this.guna2Panel2.Controls.Add(this.EndDate_TB);
+            this.guna2Panel2.Controls.Add(this.StartDate_TB);
             this.guna2Panel2.Controls.Add(this.guna2CirclePictureBox4);
             this.guna2Panel2.Controls.Add(this.dungeonLabel21);
             this.guna2Panel2.Controls.Add(this.additional_TB);
-            this.guna2Panel2.Controls.Add(this.nature_TB);
+            this.guna2Panel2.Controls.Add(this.natural_TB);
             this.guna2Panel2.Controls.Add(this.Duration_Contract_TB);
-            this.guna2Panel2.Controls.Add(this.franchise_Contract_Duration_TB);
-            this.guna2Panel2.Controls.Add(this.contract_signing_date_TB);
             this.guna2Panel2.Controls.Add(this.Error_contract_type);
             this.guna2Panel2.Controls.Add(this.Error_contract_status);
             this.guna2Panel2.Controls.Add(this.Error_Financial);
@@ -1435,28 +1441,28 @@
             this.additional_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
             this.additional_TB.TabIndex = 93;
             // 
-            // nature_TB
+            // natural_TB
             // 
-            this.nature_TB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.nature_TB.Animated = true;
-            this.nature_TB.AutoRoundedCorners = true;
-            this.nature_TB.BorderRadius = 13;
-            this.nature_TB.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.nature_TB.DefaultText = "";
-            this.nature_TB.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
-            this.nature_TB.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
-            this.nature_TB.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.nature_TB.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
-            this.nature_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.nature_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.nature_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.nature_TB.Location = new System.Drawing.Point(214, 331);
-            this.nature_TB.Name = "nature_TB";
-            this.nature_TB.PlaceholderText = "";
-            this.nature_TB.SelectedText = "";
-            this.nature_TB.Size = new System.Drawing.Size(138, 29);
-            this.nature_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
-            this.nature_TB.TabIndex = 91;
+            this.natural_TB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.natural_TB.Animated = true;
+            this.natural_TB.AutoRoundedCorners = true;
+            this.natural_TB.BorderRadius = 13;
+            this.natural_TB.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.natural_TB.DefaultText = "";
+            this.natural_TB.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.natural_TB.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.natural_TB.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.natural_TB.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.natural_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.natural_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.natural_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.natural_TB.Location = new System.Drawing.Point(209, 360);
+            this.natural_TB.Name = "natural_TB";
+            this.natural_TB.PlaceholderText = "";
+            this.natural_TB.SelectedText = "";
+            this.natural_TB.Size = new System.Drawing.Size(138, 29);
+            this.natural_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
+            this.natural_TB.TabIndex = 91;
             // 
             // Duration_Contract_TB
             // 
@@ -1473,7 +1479,7 @@
             this.Duration_Contract_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.Duration_Contract_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Duration_Contract_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.Duration_Contract_TB.Location = new System.Drawing.Point(214, 289);
+            this.Duration_Contract_TB.Location = new System.Drawing.Point(218, 323);
             this.Duration_Contract_TB.Name = "Duration_Contract_TB";
             this.Duration_Contract_TB.PlaceholderText = "رقم المده";
             this.Duration_Contract_TB.SelectedText = "";
@@ -1481,42 +1487,12 @@
             this.Duration_Contract_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
             this.Duration_Contract_TB.TabIndex = 90;
             // 
-            // franchise_Contract_Duration_TB
-            // 
-            this.franchise_Contract_Duration_TB.Animated = true;
-            this.franchise_Contract_Duration_TB.Checked = true;
-            this.franchise_Contract_Duration_TB.FillColor = System.Drawing.Color.White;
-            this.franchise_Contract_Duration_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.franchise_Contract_Duration_TB.Format = System.Windows.Forms.DateTimePickerFormat.Long;
-            this.franchise_Contract_Duration_TB.Location = new System.Drawing.Point(152, 380);
-            this.franchise_Contract_Duration_TB.MaxDate = new System.DateTime(9998, 12, 31, 0, 0, 0, 0);
-            this.franchise_Contract_Duration_TB.MinDate = new System.DateTime(1753, 1, 1, 0, 0, 0, 0);
-            this.franchise_Contract_Duration_TB.Name = "franchise_Contract_Duration_TB";
-            this.franchise_Contract_Duration_TB.Size = new System.Drawing.Size(200, 36);
-            this.franchise_Contract_Duration_TB.TabIndex = 89;
-            this.franchise_Contract_Duration_TB.Value = new System.DateTime(2025, 7, 26, 10, 42, 34, 125);
-            // 
-            // contract_signing_date_TB
-            // 
-            this.contract_signing_date_TB.Animated = true;
-            this.contract_signing_date_TB.Checked = true;
-            this.contract_signing_date_TB.FillColor = System.Drawing.Color.White;
-            this.contract_signing_date_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.contract_signing_date_TB.Format = System.Windows.Forms.DateTimePickerFormat.Long;
-            this.contract_signing_date_TB.Location = new System.Drawing.Point(152, 236);
-            this.contract_signing_date_TB.MaxDate = new System.DateTime(9998, 12, 31, 0, 0, 0, 0);
-            this.contract_signing_date_TB.MinDate = new System.DateTime(1753, 1, 1, 0, 0, 0, 0);
-            this.contract_signing_date_TB.Name = "contract_signing_date_TB";
-            this.contract_signing_date_TB.Size = new System.Drawing.Size(200, 36);
-            this.contract_signing_date_TB.TabIndex = 88;
-            this.contract_signing_date_TB.Value = new System.DateTime(2025, 7, 26, 10, 42, 34, 125);
-            // 
             // Error_contract_type
             // 
             this.Error_contract_type.BackColor = System.Drawing.Color.Transparent;
             this.Error_contract_type.Image = ((System.Drawing.Image)(resources.GetObject("Error_contract_type.Image")));
             this.Error_contract_type.ImageRotate = 0F;
-            this.Error_contract_type.Location = new System.Drawing.Point(165, 337);
+            this.Error_contract_type.Location = new System.Drawing.Point(160, 366);
             this.Error_contract_type.Name = "Error_contract_type";
             this.Error_contract_type.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.Error_contract_type.Size = new System.Drawing.Size(43, 37);
@@ -1531,7 +1507,7 @@
             this.Error_contract_status.BackColor = System.Drawing.Color.Transparent;
             this.Error_contract_status.Image = ((System.Drawing.Image)(resources.GetObject("Error_contract_status.Image")));
             this.Error_contract_status.ImageRotate = 0F;
-            this.Error_contract_status.Location = new System.Drawing.Point(165, 289);
+            this.Error_contract_status.Location = new System.Drawing.Point(169, 323);
             this.Error_contract_status.Name = "Error_contract_status";
             this.Error_contract_status.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.Error_contract_status.Size = new System.Drawing.Size(43, 37);
@@ -1622,7 +1598,7 @@
             this.dungeonLabel8.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel8.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel8.Location = new System.Drawing.Point(369, 390);
+            this.dungeonLabel8.Location = new System.Drawing.Point(369, 402);
             this.dungeonLabel8.Name = "dungeonLabel8";
             this.dungeonLabel8.Size = new System.Drawing.Size(111, 20);
             this.dungeonLabel8.TabIndex = 45;
@@ -1634,7 +1610,7 @@
             this.dungeonLabel13.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel13.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel13.Location = new System.Drawing.Point(369, 339);
+            this.dungeonLabel13.Location = new System.Drawing.Point(364, 368);
             this.dungeonLabel13.Name = "dungeonLabel13";
             this.dungeonLabel13.Size = new System.Drawing.Size(104, 20);
             this.dungeonLabel13.TabIndex = 42;
@@ -1646,7 +1622,7 @@
             this.dungeonLabel12.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel12.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel12.Location = new System.Drawing.Point(369, 297);
+            this.dungeonLabel12.Location = new System.Drawing.Point(373, 331);
             this.dungeonLabel12.Name = "dungeonLabel12";
             this.dungeonLabel12.Size = new System.Drawing.Size(72, 20);
             this.dungeonLabel12.TabIndex = 41;
@@ -1671,7 +1647,7 @@
             this.dungeonLabel16.BackColor = System.Drawing.Color.Transparent;
             this.dungeonLabel16.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.dungeonLabel16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
-            this.dungeonLabel16.Location = new System.Drawing.Point(369, 252);
+            this.dungeonLabel16.Location = new System.Drawing.Point(347, 300);
             this.dungeonLabel16.Name = "dungeonLabel16";
             this.dungeonLabel16.Size = new System.Drawing.Size(116, 20);
             this.dungeonLabel16.TabIndex = 39;
@@ -1876,30 +1852,10 @@
             this.guna2Button1.UseTransparentBackground = true;
             this.guna2Button1.Click += new System.EventHandler(this.guna2Button1_Click);
             // 
-            // tabPage1
-            // 
-            this.tabPage1.Controls.Add(this.reportViewer1);
-            this.tabPage1.Location = new System.Drawing.Point(4, 44);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1176, 533);
-            this.tabPage1.TabIndex = 5;
-            this.tabPage1.Text = "تقرير";
-            this.tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // reportViewer1
-            // 
-            this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.reportViewer1.Location = new System.Drawing.Point(3, 3);
-            this.reportViewer1.Name = "reportViewer1";
-            this.reportViewer1.ServerReport.BearerToken = null;
-            this.reportViewer1.Size = new System.Drawing.Size(1170, 527);
-            this.reportViewer1.TabIndex = 0;
-            this.reportViewer1.Visible = false;
-            // 
             // Update_Radio
             // 
             this.Update_Radio.AutoSize = true;
+            this.Update_Radio.Checked = true;
             this.Update_Radio.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.Update_Radio.CheckedState.BorderThickness = 0;
             this.Update_Radio.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
@@ -1911,6 +1867,7 @@
             this.Update_Radio.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.Update_Radio.Size = new System.Drawing.Size(54, 24);
             this.Update_Radio.TabIndex = 71;
+            this.Update_Radio.TabStop = true;
             this.Update_Radio.Text = "تعديل";
             this.Update_Radio.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(125)))), ((int)(((byte)(137)))), ((int)(((byte)(149)))));
             this.Update_Radio.UncheckedState.BorderThickness = 2;
@@ -2257,6 +2214,87 @@
             this.guna2CircleButton2.UseTransparentBackground = true;
             this.guna2CircleButton2.Click += new System.EventHandler(this.guna2CircleButton2_Click);
             // 
+            // StartDate_TB
+            // 
+            this.StartDate_TB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.StartDate_TB.Animated = true;
+            this.StartDate_TB.AutoRoundedCorners = true;
+            this.StartDate_TB.BorderRadius = 13;
+            this.StartDate_TB.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.StartDate_TB.DefaultText = "";
+            this.StartDate_TB.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.StartDate_TB.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.StartDate_TB.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.StartDate_TB.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.StartDate_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.StartDate_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.StartDate_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.StartDate_TB.Location = new System.Drawing.Point(179, 291);
+            this.StartDate_TB.Name = "StartDate_TB";
+            this.StartDate_TB.PlaceholderText = "";
+            this.StartDate_TB.SelectedText = "";
+            this.StartDate_TB.Size = new System.Drawing.Size(138, 29);
+            this.StartDate_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
+            this.StartDate_TB.TabIndex = 95;
+            // 
+            // EndDate_TB
+            // 
+            this.EndDate_TB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.EndDate_TB.Animated = true;
+            this.EndDate_TB.AutoRoundedCorners = true;
+            this.EndDate_TB.BorderRadius = 13;
+            this.EndDate_TB.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.EndDate_TB.DefaultText = "";
+            this.EndDate_TB.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.EndDate_TB.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.EndDate_TB.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.EndDate_TB.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.EndDate_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.EndDate_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.EndDate_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.EndDate_TB.Location = new System.Drawing.Point(201, 397);
+            this.EndDate_TB.Name = "EndDate_TB";
+            this.EndDate_TB.PlaceholderText = "";
+            this.EndDate_TB.SelectedText = "";
+            this.EndDate_TB.Size = new System.Drawing.Size(138, 29);
+            this.EndDate_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
+            this.EndDate_TB.TabIndex = 96;
+            // 
+            // Duration_TB
+            // 
+            this.Duration_TB.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.Duration_TB.Animated = true;
+            this.Duration_TB.AutoRoundedCorners = true;
+            this.Duration_TB.BorderRadius = 13;
+            this.Duration_TB.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.Duration_TB.DefaultText = "";
+            this.Duration_TB.DisabledState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(208)))), ((int)(((byte)(208)))), ((int)(((byte)(208)))));
+            this.Duration_TB.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(226)))), ((int)(((byte)(226)))));
+            this.Duration_TB.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.Duration_TB.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
+            this.Duration_TB.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.Duration_TB.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Duration_TB.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.Duration_TB.Location = new System.Drawing.Point(184, 255);
+            this.Duration_TB.Name = "Duration_TB";
+            this.Duration_TB.PlaceholderText = "";
+            this.Duration_TB.SelectedText = "";
+            this.Duration_TB.Size = new System.Drawing.Size(138, 29);
+            this.Duration_TB.Style = Guna.UI2.WinForms.Enums.TextBoxStyle.Material;
+            this.Duration_TB.TabIndex = 98;
+            // 
+            // dungeonLabel22
+            // 
+            this.dungeonLabel22.AutoSize = true;
+            this.dungeonLabel22.BackColor = System.Drawing.Color.Transparent;
+            this.dungeonLabel22.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.dungeonLabel22.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(76)))), ((int)(((byte)(77)))));
+            this.dungeonLabel22.Location = new System.Drawing.Point(352, 264);
+            this.dungeonLabel22.Name = "dungeonLabel22";
+            this.dungeonLabel22.Size = new System.Drawing.Size(108, 20);
+            this.dungeonLabel22.TabIndex = 97;
+            this.dungeonLabel22.Text = "مدة عقد الالتزام";
+            // 
             // RoadsControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2317,7 +2355,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.Error_Toll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Error_road)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Error_Serial)).EndInit();
-            this.tabPage1.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dATABASE2DataSet)).EndInit();
@@ -2399,8 +2436,6 @@
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel11;
         private Guna.UI2.WinForms.Guna2TextBox company_percentage_TB;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel17;
-        private Guna.UI2.WinForms.Guna2DateTimePicker contract_signing_date_TB;
-        private Guna.UI2.WinForms.Guna2DateTimePicker franchise_Contract_Duration_TB;
         private ReaLTaiizor.Controls.NightLabel nightLabel3;
         private ReaLTaiizor.Controls.NightLabel nightLabel2;
         private ReaLTaiizor.Controls.NightLabel nightLabel1;
@@ -2432,15 +2467,13 @@
         private Guna.UI2.WinForms.Guna2CirclePictureBox guna2CirclePictureBox4;
         private ReaLTaiizor.Controls.DungeonLabel dungeonLabel21;
         private Guna.UI2.WinForms.Guna2TextBox additional_TB;
-        private Guna.UI2.WinForms.Guna2TextBox nature_TB;
+        private Guna.UI2.WinForms.Guna2TextBox natural_TB;
         private Guna.UI2.WinForms.Guna2TextBox Duration_Contract_TB;
         private Guna.UI2.WinForms.Guna2TextBox Financial_Affiliation_TB;
-        private System.Windows.Forms.TabPage tabPage1;
         private ReaLTaiizor.Controls.SkyButton skyButton4;
         private Guna.UI2.WinForms.Guna2RadioButton Update_Radio;
         private Guna.UI2.WinForms.Guna2RadioButton Add_Radio;
         private Guna.UI2.WinForms.Guna2TextBox Report_TB;
-        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
         private Guna.UI2.WinForms.Guna2RadioButton Station_Radio;
         private Guna.UI2.WinForms.Guna2RadioButton Road_Radio;
         private ReaLTaiizor.Controls.GroupBox groupBox1;
@@ -2461,5 +2494,9 @@
         private DATABASE2DataSetTableAdapters.pagesTableAdapter pagesTableAdapter;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel4;
         private Guna.UI2.WinForms.Guna2CircleButton guna2CircleButton2;
+        private Guna.UI2.WinForms.Guna2TextBox EndDate_TB;
+        private Guna.UI2.WinForms.Guna2TextBox StartDate_TB;
+        private Guna.UI2.WinForms.Guna2TextBox Duration_TB;
+        private ReaLTaiizor.Controls.DungeonLabel dungeonLabel22;
     }
 }

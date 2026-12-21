@@ -3643,6 +3643,8 @@ namespace DemoProject {
             
             private global::System.Data.DataColumn columnLicense_Number;
             
+            private global::System.Data.DataColumn columnTransaction_date;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public projectsDataTable() {
@@ -3862,6 +3864,14 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn Transaction_dateColumn {
+                get {
+                    return this.columnTransaction_date;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -3920,7 +3930,8 @@ namespace DemoProject {
                         string Name_Projects, 
                         string Civil_Defense_Study_status, 
                         string Model8_date, 
-                        string License_Number) {
+                        string License_Number, 
+                        string Transaction_date) {
                 projectsRow rowprojectsRow = ((projectsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         project_id,
@@ -3945,7 +3956,8 @@ namespace DemoProject {
                         Name_Projects,
                         Civil_Defense_Study_status,
                         Model8_date,
-                        License_Number};
+                        License_Number,
+                        Transaction_date};
                 if ((parentgovernorateRowByFK__projects__govern__14E61A24 != null)) {
                     columnValuesArray[2] = parentgovernorateRowByFK__projects__govern__14E61A24[0];
                 }
@@ -4004,6 +4016,7 @@ namespace DemoProject {
                 this.columnCivil_Defense_Study_status = base.Columns["Civil_Defense_Study_status"];
                 this.columnModel8_date = base.Columns["Model8_date"];
                 this.columnLicense_Number = base.Columns["License_Number"];
+                this.columnTransaction_date = base.Columns["Transaction_date"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4055,6 +4068,8 @@ namespace DemoProject {
                 base.Columns.Add(this.columnModel8_date);
                 this.columnLicense_Number = new global::System.Data.DataColumn("License_Number", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnLicense_Number);
+                this.columnTransaction_date = new global::System.Data.DataColumn("Transaction_date", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTransaction_date);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnproject_id}, true));
                 this.columnproject_id.AllowDBNull = false;
@@ -4078,6 +4093,7 @@ namespace DemoProject {
                 this.columnCivil_Defense_Study_status.MaxLength = 255;
                 this.columnModel8_date.MaxLength = 255;
                 this.columnLicense_Number.MaxLength = 255;
+                this.columnTransaction_date.MaxLength = 255;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4227,12 +4243,6 @@ namespace DemoProject {
             
             private global::System.Data.DataColumn columncouncil_of_ministers_decision;
             
-            private global::System.Data.DataColumn columncouncil_of_ministers_decision_Date;
-            
-            private global::System.Data.DataColumn columncontract_signing_date;
-            
-            private global::System.Data.DataColumn columnfranchise_Contract_Duration;
-            
             private global::System.Data.DataColumn columnnumber_of_exits;
             
             private global::System.Data.DataColumn columnroad_length;
@@ -4251,8 +4261,6 @@ namespace DemoProject {
             
             private global::System.Data.DataColumn columncontract_duration;
             
-            private global::System.Data.DataColumn columncontract_end_date;
-            
             private global::System.Data.DataColumn columnnature_of_operation;
             
             private global::System.Data.DataColumn columncompany_responsibility;
@@ -4264,6 +4272,16 @@ namespace DemoProject {
             private global::System.Data.DataColumn columnDescription_of_the_route_from;
             
             private global::System.Data.DataColumn columnDescription_of_the_route_to;
+            
+            private global::System.Data.DataColumn columnnotes;
+            
+            private global::System.Data.DataColumn columncouncil_of_ministers_decision_Date;
+            
+            private global::System.Data.DataColumn columncontract_signing_date;
+            
+            private global::System.Data.DataColumn columnfranchise_Contract_Duration;
+            
+            private global::System.Data.DataColumn columncontract_end_date;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -4364,30 +4382,6 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn council_of_ministers_decision_DateColumn {
-                get {
-                    return this.columncouncil_of_ministers_decision_Date;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn contract_signing_dateColumn {
-                get {
-                    return this.columncontract_signing_date;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn franchise_Contract_DurationColumn {
-                get {
-                    return this.columnfranchise_Contract_Duration;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public global::System.Data.DataColumn number_of_exitsColumn {
                 get {
                     return this.columnnumber_of_exits;
@@ -4460,14 +4454,6 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn contract_end_dateColumn {
-                get {
-                    return this.columncontract_end_date;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public global::System.Data.DataColumn nature_of_operationColumn {
                 get {
                     return this.columnnature_of_operation;
@@ -4511,6 +4497,46 @@ namespace DemoProject {
             public global::System.Data.DataColumn Description_of_the_route_toColumn {
                 get {
                     return this.columnDescription_of_the_route_to;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn notesColumn {
+                get {
+                    return this.columnnotes;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn council_of_ministers_decision_DateColumn {
+                get {
+                    return this.columncouncil_of_ministers_decision_Date;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn contract_signing_dateColumn {
+                get {
+                    return this.columncontract_signing_date;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn franchise_Contract_DurationColumn {
+                get {
+                    return this.columnfranchise_Contract_Duration;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn contract_end_dateColumn {
+                get {
+                    return this.columncontract_end_date;
                 }
             }
             
@@ -4560,9 +4586,6 @@ namespace DemoProject {
                         string contract_type, 
                         string contract_status, 
                         string council_of_ministers_decision, 
-                        System.DateTime council_of_ministers_decision_Date, 
-                        System.DateTime contract_signing_date, 
-                        System.DateTime franchise_Contract_Duration, 
                         string number_of_exits, 
                         string road_length, 
                         string road_length_including_branches, 
@@ -4572,13 +4595,17 @@ namespace DemoProject {
                         string contract_image, 
                         string council_of_ministers_decision_Image, 
                         string contract_duration, 
-                        System.DateTime contract_end_date, 
                         string nature_of_operation, 
                         string company_responsibility, 
                         string additional_gates, 
                         string right_of_way, 
                         string Description_of_the_route_from, 
-                        string Description_of_the_route_to) {
+                        string Description_of_the_route_to, 
+                        string notes, 
+                        string council_of_ministers_decision_Date, 
+                        string contract_signing_date, 
+                        string franchise_Contract_Duration, 
+                        string contract_end_date) {
                 roadsRow rowroadsRow = ((roadsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         road_id,
@@ -4589,9 +4616,6 @@ namespace DemoProject {
                         contract_type,
                         contract_status,
                         council_of_ministers_decision,
-                        council_of_ministers_decision_Date,
-                        contract_signing_date,
-                        franchise_Contract_Duration,
                         number_of_exits,
                         road_length,
                         road_length_including_branches,
@@ -4601,13 +4625,17 @@ namespace DemoProject {
                         contract_image,
                         council_of_ministers_decision_Image,
                         contract_duration,
-                        contract_end_date,
                         nature_of_operation,
                         company_responsibility,
                         additional_gates,
                         right_of_way,
                         Description_of_the_route_from,
-                        Description_of_the_route_to};
+                        Description_of_the_route_to,
+                        notes,
+                        council_of_ministers_decision_Date,
+                        contract_signing_date,
+                        franchise_Contract_Duration,
+                        contract_end_date};
                 rowroadsRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowroadsRow);
                 return rowroadsRow;
@@ -4645,9 +4673,6 @@ namespace DemoProject {
                 this.columncontract_type = base.Columns["contract_type"];
                 this.columncontract_status = base.Columns["contract_status"];
                 this.columncouncil_of_ministers_decision = base.Columns["council_of_ministers_decision"];
-                this.columncouncil_of_ministers_decision_Date = base.Columns["council_of_ministers_decision_Date"];
-                this.columncontract_signing_date = base.Columns["contract_signing_date"];
-                this.columnfranchise_Contract_Duration = base.Columns["franchise_Contract_Duration"];
                 this.columnnumber_of_exits = base.Columns["number_of_exits"];
                 this.columnroad_length = base.Columns["road_length"];
                 this.columnroad_length_including_branches = base.Columns["road_length_including_branches"];
@@ -4657,13 +4682,17 @@ namespace DemoProject {
                 this.columncontract_image = base.Columns["contract_image"];
                 this.columncouncil_of_ministers_decision_Image = base.Columns["council_of_ministers_decision_Image"];
                 this.columncontract_duration = base.Columns["contract_duration"];
-                this.columncontract_end_date = base.Columns["contract_end_date"];
                 this.columnnature_of_operation = base.Columns["nature_of_operation"];
                 this.columncompany_responsibility = base.Columns["company_responsibility"];
                 this.columnadditional_gates = base.Columns["additional_gates"];
                 this.columnright_of_way = base.Columns["right_of_way"];
                 this.columnDescription_of_the_route_from = base.Columns["Description_of_the_route_from"];
                 this.columnDescription_of_the_route_to = base.Columns["Description_of_the_route_to"];
+                this.columnnotes = base.Columns["notes"];
+                this.columncouncil_of_ministers_decision_Date = base.Columns["council_of_ministers_decision_Date"];
+                this.columncontract_signing_date = base.Columns["contract_signing_date"];
+                this.columnfranchise_Contract_Duration = base.Columns["franchise_Contract_Duration"];
+                this.columncontract_end_date = base.Columns["contract_end_date"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4685,12 +4714,6 @@ namespace DemoProject {
                 base.Columns.Add(this.columncontract_status);
                 this.columncouncil_of_ministers_decision = new global::System.Data.DataColumn("council_of_ministers_decision", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columncouncil_of_ministers_decision);
-                this.columncouncil_of_ministers_decision_Date = new global::System.Data.DataColumn("council_of_ministers_decision_Date", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columncouncil_of_ministers_decision_Date);
-                this.columncontract_signing_date = new global::System.Data.DataColumn("contract_signing_date", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columncontract_signing_date);
-                this.columnfranchise_Contract_Duration = new global::System.Data.DataColumn("franchise_Contract_Duration", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnfranchise_Contract_Duration);
                 this.columnnumber_of_exits = new global::System.Data.DataColumn("number_of_exits", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnnumber_of_exits);
                 this.columnroad_length = new global::System.Data.DataColumn("road_length", typeof(string), null, global::System.Data.MappingType.Element);
@@ -4709,8 +4732,6 @@ namespace DemoProject {
                 base.Columns.Add(this.columncouncil_of_ministers_decision_Image);
                 this.columncontract_duration = new global::System.Data.DataColumn("contract_duration", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columncontract_duration);
-                this.columncontract_end_date = new global::System.Data.DataColumn("contract_end_date", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columncontract_end_date);
                 this.columnnature_of_operation = new global::System.Data.DataColumn("nature_of_operation", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnnature_of_operation);
                 this.columncompany_responsibility = new global::System.Data.DataColumn("company_responsibility", typeof(string), null, global::System.Data.MappingType.Element);
@@ -4723,6 +4744,16 @@ namespace DemoProject {
                 base.Columns.Add(this.columnDescription_of_the_route_from);
                 this.columnDescription_of_the_route_to = new global::System.Data.DataColumn("Description_of_the_route_to", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDescription_of_the_route_to);
+                this.columnnotes = new global::System.Data.DataColumn("notes", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnnotes);
+                this.columncouncil_of_ministers_decision_Date = new global::System.Data.DataColumn("council_of_ministers_decision_Date", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columncouncil_of_ministers_decision_Date);
+                this.columncontract_signing_date = new global::System.Data.DataColumn("contract_signing_date", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columncontract_signing_date);
+                this.columnfranchise_Contract_Duration = new global::System.Data.DataColumn("franchise_Contract_Duration", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnfranchise_Contract_Duration);
+                this.columncontract_end_date = new global::System.Data.DataColumn("contract_end_date", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columncontract_end_date);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnroad_id}, true));
                 this.columnroad_id.AllowDBNull = false;
@@ -4750,6 +4781,12 @@ namespace DemoProject {
                 this.columnright_of_way.MaxLength = 255;
                 this.columnDescription_of_the_route_from.MaxLength = 255;
                 this.columnDescription_of_the_route_to.MaxLength = 255;
+                this.columnnotes.AllowDBNull = false;
+                this.columnnotes.MaxLength = 2147483647;
+                this.columncouncil_of_ministers_decision_Date.MaxLength = 255;
+                this.columncontract_signing_date.MaxLength = 255;
+                this.columnfranchise_Contract_Duration.MaxLength = 255;
+                this.columncontract_end_date.MaxLength = 255;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -9717,6 +9754,22 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string Transaction_date {
+                get {
+                    try {
+                        return ((string)(this[this.tableprojects.Transaction_dateColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Transaction_date\' in table \'projects\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableprojects.Transaction_dateColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public governorateRow governorateRow {
                 get {
                     return ((governorateRow)(this.GetParentRow(this.Table.ParentRelations["FK__projects__govern__14E61A24"])));
@@ -10003,6 +10056,18 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTransaction_dateNull() {
+                return this.IsNull(this.tableprojects.Transaction_dateColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTransaction_dateNull() {
+                this[this.tableprojects.Transaction_dateColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public documentsRow[] GetdocumentsRows() {
                 if ((this.Table.ChildRelations["FK__documents__proje__19AACF41"] == null)) {
                     return new documentsRow[0];
@@ -10152,55 +10217,6 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public System.DateTime council_of_ministers_decision_Date {
-                get {
-                    try {
-                        return ((global::System.DateTime)(this[this.tableroads.council_of_ministers_decision_DateColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'council_of_ministers_decision_Date\' in table \'roads\' is DBN" +
-                                "ull.", e);
-                    }
-                }
-                set {
-                    this[this.tableroads.council_of_ministers_decision_DateColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public System.DateTime contract_signing_date {
-                get {
-                    try {
-                        return ((global::System.DateTime)(this[this.tableroads.contract_signing_dateColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'contract_signing_date\' in table \'roads\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tableroads.contract_signing_dateColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public System.DateTime franchise_Contract_Duration {
-                get {
-                    try {
-                        return ((global::System.DateTime)(this[this.tableroads.franchise_Contract_DurationColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'franchise_Contract_Duration\' in table \'roads\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tableroads.franchise_Contract_DurationColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string number_of_exits {
                 get {
                     try {
@@ -10333,31 +10349,15 @@ namespace DemoProject {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string contract_duration {
                 get {
-                    try {
-                        return ((string)(this[this.tableroads.contract_durationColumn]));
+                    if (this.Iscontract_durationNull()) {
+                        return null;
                     }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'contract_duration\' in table \'roads\' is DBNull.", e);
+                    else {
+                        return ((string)(this[this.tableroads.contract_durationColumn]));
                     }
                 }
                 set {
                     this[this.tableroads.contract_durationColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public System.DateTime contract_end_date {
-                get {
-                    try {
-                        return ((global::System.DateTime)(this[this.tableroads.contract_end_dateColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'contract_end_date\' in table \'roads\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tableroads.contract_end_dateColumn] = value;
                 }
             }
             
@@ -10459,6 +10459,81 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string notes {
+                get {
+                    return ((string)(this[this.tableroads.notesColumn]));
+                }
+                set {
+                    this[this.tableroads.notesColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string council_of_ministers_decision_Date {
+                get {
+                    if (this.Iscouncil_of_ministers_decision_DateNull()) {
+                        return null;
+                    }
+                    else {
+                        return ((string)(this[this.tableroads.council_of_ministers_decision_DateColumn]));
+                    }
+                }
+                set {
+                    this[this.tableroads.council_of_ministers_decision_DateColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string contract_signing_date {
+                get {
+                    if (this.Iscontract_signing_dateNull()) {
+                        return null;
+                    }
+                    else {
+                        return ((string)(this[this.tableroads.contract_signing_dateColumn]));
+                    }
+                }
+                set {
+                    this[this.tableroads.contract_signing_dateColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string franchise_Contract_Duration {
+                get {
+                    if (this.Isfranchise_Contract_DurationNull()) {
+                        return null;
+                    }
+                    else {
+                        return ((string)(this[this.tableroads.franchise_Contract_DurationColumn]));
+                    }
+                }
+                set {
+                    this[this.tableroads.franchise_Contract_DurationColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string contract_end_date {
+                get {
+                    if (this.Iscontract_end_dateNull()) {
+                        return null;
+                    }
+                    else {
+                        return ((string)(this[this.tableroads.contract_end_dateColumn]));
+                    }
+                }
+                set {
+                    this[this.tableroads.contract_end_dateColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool Isroad_nameNull() {
                 return this.IsNull(this.tableroads.road_nameColumn);
             }
@@ -10539,42 +10614,6 @@ namespace DemoProject {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void Setcouncil_of_ministers_decisionNull() {
                 this[this.tableroads.council_of_ministers_decisionColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool Iscouncil_of_ministers_decision_DateNull() {
-                return this.IsNull(this.tableroads.council_of_ministers_decision_DateColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void Setcouncil_of_ministers_decision_DateNull() {
-                this[this.tableroads.council_of_ministers_decision_DateColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool Iscontract_signing_dateNull() {
-                return this.IsNull(this.tableroads.contract_signing_dateColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void Setcontract_signing_dateNull() {
-                this[this.tableroads.contract_signing_dateColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool Isfranchise_Contract_DurationNull() {
-                return this.IsNull(this.tableroads.franchise_Contract_DurationColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void Setfranchise_Contract_DurationNull() {
-                this[this.tableroads.franchise_Contract_DurationColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -10687,18 +10726,6 @@ namespace DemoProject {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool Iscontract_end_dateNull() {
-                return this.IsNull(this.tableroads.contract_end_dateColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void Setcontract_end_dateNull() {
-                this[this.tableroads.contract_end_dateColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool Isnature_of_operationNull() {
                 return this.IsNull(this.tableroads.nature_of_operationColumn);
             }
@@ -10767,6 +10794,54 @@ namespace DemoProject {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetDescription_of_the_route_toNull() {
                 this[this.tableroads.Description_of_the_route_toColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool Iscouncil_of_ministers_decision_DateNull() {
+                return this.IsNull(this.tableroads.council_of_ministers_decision_DateColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void Setcouncil_of_ministers_decision_DateNull() {
+                this[this.tableroads.council_of_ministers_decision_DateColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool Iscontract_signing_dateNull() {
+                return this.IsNull(this.tableroads.contract_signing_dateColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void Setcontract_signing_dateNull() {
+                this[this.tableroads.contract_signing_dateColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool Isfranchise_Contract_DurationNull() {
+                return this.IsNull(this.tableroads.franchise_Contract_DurationColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void Setfranchise_Contract_DurationNull() {
+                this[this.tableroads.franchise_Contract_DurationColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool Iscontract_end_dateNull() {
+                return this.IsNull(this.tableroads.contract_end_dateColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void Setcontract_end_dateNull() {
+                this[this.tableroads.contract_end_dateColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -18285,6 +18360,7 @@ SELECT id, Page_name, role_id FROM pages WHERE (id = @id)";
             tableMapping.ColumnMappings.Add("Civil_Defense_Study_status", "Civil_Defense_Study_status");
             tableMapping.ColumnMappings.Add("Model8_date", "Model8_date");
             tableMapping.ColumnMappings.Add("License_Number", "License_Number");
+            tableMapping.ColumnMappings.Add("Transaction_date", "Transaction_date");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
@@ -18299,21 +18375,21 @@ SELECT id, Page_name, role_id FROM pages WHERE (id = @id)";
                 "l_status], [land_fk], [Transaction_number], [Contract_expiry_date], [Total_store" +
                 "s], [Total_rented], [Total_Not_rented], [Secured_certificate], [Architectural_an" +
                 "d_Structural_Board], [Reconciliation_Form_Stamp], [Consultant_Surveying], [Name_" +
-                "Projects], [Civil_Defense_Study_status], [Model8_date], [License_Number]) VALUES" +
-                " (@project_id, @project_name, @governorate_fk, @Civil_Defense_Approval_status, @" +
-                "Environmental_Approval_status, @Traffic_Study_Status, @Model_8_Status, @Petroleu" +
-                "m_Ministry_Approval_status, @Civil_Aviation_Approval_status, @land_fk, @Transact" +
-                "ion_number, @Contract_expiry_date, @Total_stores, @Total_rented, @Total_Not_rent" +
-                "ed, @Secured_certificate, @Architectural_and_Structural_Board, @Reconciliation_F" +
-                "orm_Stamp, @Consultant_Surveying, @Name_Projects, @Civil_Defense_Study_status, @" +
-                "Model8_date, @License_Number);\r\nSELECT project_id, project_name, governorate_fk," +
-                " Civil_Defense_Approval_status, Environmental_Approval_status, Traffic_Study_Sta" +
-                "tus, Model_8_Status, Petroleum_Ministry_Approval_status, Civil_Aviation_Approval" +
-                "_status, land_fk, Transaction_number, Contract_expiry_date, Total_stores, Total_" +
-                "rented, Total_Not_rented, Secured_certificate, Architectural_and_Structural_Boar" +
-                "d, Reconciliation_Form_Stamp, Consultant_Surveying, Name_Projects, Civil_Defense" +
-                "_Study_status, Model8_date, License_Number FROM projects WHERE (project_id = @pr" +
-                "oject_id)";
+                "Projects], [Civil_Defense_Study_status], [Model8_date], [License_Number], [Trans" +
+                "action_date]) VALUES (@project_id, @project_name, @governorate_fk, @Civil_Defens" +
+                "e_Approval_status, @Environmental_Approval_status, @Traffic_Study_Status, @Model" +
+                "_8_Status, @Petroleum_Ministry_Approval_status, @Civil_Aviation_Approval_status," +
+                " @land_fk, @Transaction_number, @Contract_expiry_date, @Total_stores, @Total_ren" +
+                "ted, @Total_Not_rented, @Secured_certificate, @Architectural_and_Structural_Boar" +
+                "d, @Reconciliation_Form_Stamp, @Consultant_Surveying, @Name_Projects, @Civil_Def" +
+                "ense_Study_status, @Model8_date, @License_Number, @Transaction_date);\r\nSELECT pr" +
+                "oject_id, project_name, governorate_fk, Civil_Defense_Approval_status, Environme" +
+                "ntal_Approval_status, Traffic_Study_Status, Model_8_Status, Petroleum_Ministry_A" +
+                "pproval_status, Civil_Aviation_Approval_status, land_fk, Transaction_number, Con" +
+                "tract_expiry_date, Total_stores, Total_rented, Total_Not_rented, Secured_certifi" +
+                "cate, Architectural_and_Structural_Board, Reconciliation_Form_Stamp, Consultant_" +
+                "Surveying, Name_Projects, Civil_Defense_Study_status, Model8_date, License_Numbe" +
+                "r, Transaction_date FROM projects WHERE (project_id = @project_id)";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "project_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_name", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "project_name", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -18338,6 +18414,7 @@ SELECT id, Page_name, role_id FROM pages WHERE (id = @id)";
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Civil_Defense_Study_status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Civil_Defense_Study_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Model8_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Model8_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@License_Number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "License_Number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Transaction_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Transaction_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
             this._adapter.UpdateCommand.CommandText = "UPDATE [projects] SET [project_id] = @project_id, [project_name] = @project_name," +
@@ -18353,14 +18430,15 @@ SELECT id, Page_name, role_id FROM pages WHERE (id = @id)";
                 "tructural_Board, [Reconciliation_Form_Stamp] = @Reconciliation_Form_Stamp, [Cons" +
                 "ultant_Surveying] = @Consultant_Surveying, [Name_Projects] = @Name_Projects, [Ci" +
                 "vil_Defense_Study_status] = @Civil_Defense_Study_status, [Model8_date] = @Model8" +
-                "_date, [License_Number] = @License_Number WHERE (([project_id] = @Original_proje" +
-                "ct_id));\r\nSELECT project_id, project_name, governorate_fk, Civil_Defense_Approva" +
-                "l_status, Environmental_Approval_status, Traffic_Study_Status, Model_8_Status, P" +
-                "etroleum_Ministry_Approval_status, Civil_Aviation_Approval_status, land_fk, Tran" +
-                "saction_number, Contract_expiry_date, Total_stores, Total_rented, Total_Not_rent" +
-                "ed, Secured_certificate, Architectural_and_Structural_Board, Reconciliation_Form" +
-                "_Stamp, Consultant_Surveying, Name_Projects, Civil_Defense_Study_status, Model8_" +
-                "date, License_Number FROM projects WHERE (project_id = @project_id)";
+                "_date, [License_Number] = @License_Number, [Transaction_date] = @Transaction_dat" +
+                "e WHERE (([project_id] = @Original_project_id));\r\nSELECT project_id, project_nam" +
+                "e, governorate_fk, Civil_Defense_Approval_status, Environmental_Approval_status," +
+                " Traffic_Study_Status, Model_8_Status, Petroleum_Ministry_Approval_status, Civil" +
+                "_Aviation_Approval_status, land_fk, Transaction_number, Contract_expiry_date, To" +
+                "tal_stores, Total_rented, Total_Not_rented, Secured_certificate, Architectural_a" +
+                "nd_Structural_Board, Reconciliation_Form_Stamp, Consultant_Surveying, Name_Proje" +
+                "cts, Civil_Defense_Study_status, Model8_date, License_Number, Transaction_date F" +
+                "ROM projects WHERE (project_id = @project_id)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "project_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_name", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "project_name", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -18385,6 +18463,7 @@ SELECT id, Page_name, role_id FROM pages WHERE (id = @id)";
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Civil_Defense_Study_status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Civil_Defense_Study_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Model8_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Model8_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@License_Number", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "License_Number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Transaction_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Transaction_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_project_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "project_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
@@ -18402,7 +18481,7 @@ SELECT id, Page_name, role_id FROM pages WHERE (id = @id)";
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
             this._commandCollection[0].CommandText = @"SELECT        project_id, project_name, governorate_fk, Civil_Defense_Approval_status, Environmental_Approval_status, Traffic_Study_Status, Model_8_Status, Petroleum_Ministry_Approval_status, Civil_Aviation_Approval_status, land_fk, 
-                         Transaction_number, Contract_expiry_date, Total_stores, Total_rented, Total_Not_rented, Secured_certificate, Architectural_and_Structural_Board, Reconciliation_Form_Stamp, Consultant_Surveying, Name_Projects,Civil_Defense_Study_status,Model8_date,License_Number
+                         Transaction_number, Contract_expiry_date, Total_stores, Total_rented, Total_Not_rented, Secured_certificate, Architectural_and_Structural_Board, Reconciliation_Form_Stamp, Consultant_Surveying, Name_Projects,Civil_Defense_Study_status,Model8_date,License_Number,Transaction_date
 FROM            projects";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
@@ -18412,7 +18491,7 @@ FROM            projects";
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_id", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "project_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[2].Connection = this.Connection;
-            this._commandCollection[2].CommandText = @"SELECT Architectural_and_Structural_Board, Civil_Aviation_Approval_status, Civil_Defense_Approval_status, Civil_Defense_Study_status, Consultant_Surveying, Contract_expiry_date, Environmental_Approval_status, License_Number, Model8_date, Model_8_Status, Name_Projects, Petroleum_Ministry_Approval_status, Reconciliation_Form_Stamp, Secured_certificate, Total_Not_rented, Total_rented, Total_stores, Traffic_Study_Status, Transaction_number, governorate_fk, land_fk, project_id, project_name FROM projects WHERE (project_id = @project_id)";
+            this._commandCollection[2].CommandText = @"SELECT Architectural_and_Structural_Board, Civil_Aviation_Approval_status, Civil_Defense_Approval_status, Civil_Defense_Study_status, Consultant_Surveying, Contract_expiry_date, Environmental_Approval_status, License_Number, Model8_date, Model_8_Status, Name_Projects, Petroleum_Ministry_Approval_status, Reconciliation_Form_Stamp, Secured_certificate, Total_Not_rented, Total_rented, Total_stores, Traffic_Study_Status, Transaction_date, Transaction_number, governorate_fk, land_fk, project_id, project_name,Transaction_date FROM projects WHERE (project_id = @project_id)";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_id", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "project_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
@@ -18422,7 +18501,7 @@ SET                project_name = @project_name, governorate_fk = @governorate_f
                          Traffic_Study_Status = @Traffic_Study_Status, Model_8_Status = @Model_8_Status, Petroleum_Ministry_Approval_status = @Petroleum_Ministry_Approval_status, 
                          Civil_Aviation_Approval_status = @Civil_Aviation_Approval_status, land_fk = @land_fk, Transaction_number = @Transaction_number, Contract_expiry_date = @Contract_expiry_date, Total_stores = @Total_stores, 
                          Total_rented = @Total_rented, Total_Not_rented = @Total_Not_rented, Secured_certificate = @Secured_certificate, Architectural_and_Structural_Board = @Architectural_and_Structural_Board, 
-                         Reconciliation_Form_Stamp = @Reconciliation_Form_Stamp, Consultant_Surveying = @Consultant_Surveying, Name_Projects = @Name_Projects , Civil_Defense_Study_status = @Civil_Defense_Study_status ,Model8_date=@Model8_date,License_Number=@License_Number
+                         Reconciliation_Form_Stamp = @Reconciliation_Form_Stamp, Consultant_Surveying = @Consultant_Surveying, Name_Projects = @Name_Projects , Civil_Defense_Study_status = @Civil_Defense_Study_status ,Model8_date=@Model8_date,License_Number=@License_Number,Transaction_date=@Transaction_date
 WHERE        (project_id = @project_id)";
             this._commandCollection[3].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_name", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "project_name", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -18447,6 +18526,7 @@ WHERE        (project_id = @project_id)";
             this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Civil_Defense_Study_status", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "Civil_Defense_Study_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Model8_date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "Model8_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@License_Number", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "License_Number", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Transaction_date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "Transaction_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@project_id", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "project_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
@@ -18574,7 +18654,8 @@ WHERE        (project_id = @project_id)";
                     string Name_Projects, 
                     string Civil_Defense_Study_status, 
                     string Model8_date, 
-                    string License_Number) {
+                    string License_Number, 
+                    string Transaction_date) {
             if ((project_id == null)) {
                 throw new global::System.ArgumentNullException("project_id");
             }
@@ -18713,6 +18794,12 @@ WHERE        (project_id = @project_id)";
             else {
                 this.Adapter.InsertCommand.Parameters[22].Value = ((string)(License_Number));
             }
+            if ((Transaction_date == null)) {
+                this.Adapter.InsertCommand.Parameters[23].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[23].Value = ((string)(Transaction_date));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -18757,6 +18844,7 @@ WHERE        (project_id = @project_id)";
                     string Civil_Defense_Study_status, 
                     string Model8_date, 
                     string License_Number, 
+                    string Transaction_date, 
                     string Original_project_id) {
             if ((project_id == null)) {
                 throw new global::System.ArgumentNullException("project_id");
@@ -18896,11 +18984,17 @@ WHERE        (project_id = @project_id)";
             else {
                 this.Adapter.UpdateCommand.Parameters[22].Value = ((string)(License_Number));
             }
+            if ((Transaction_date == null)) {
+                this.Adapter.UpdateCommand.Parameters[23].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[23].Value = ((string)(Transaction_date));
+            }
             if ((Original_project_id == null)) {
                 throw new global::System.ArgumentNullException("Original_project_id");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[23].Value = ((string)(Original_project_id));
+                this.Adapter.UpdateCommand.Parameters[24].Value = ((string)(Original_project_id));
             }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
@@ -18945,8 +19039,9 @@ WHERE        (project_id = @project_id)";
                     string Civil_Defense_Study_status, 
                     string Model8_date, 
                     string License_Number, 
+                    string Transaction_date, 
                     string Original_project_id) {
-            return this.Update(Original_project_id, project_name, governorate_fk, Civil_Defense_Approval_status, Environmental_Approval_status, Traffic_Study_Status, Model_8_Status, Petroleum_Ministry_Approval_status, Civil_Aviation_Approval_status, land_fk, Transaction_number, Contract_expiry_date, Total_stores, Total_rented, Total_Not_rented, Secured_certificate, Architectural_and_Structural_Board, Reconciliation_Form_Stamp, Consultant_Surveying, Name_Projects, Civil_Defense_Study_status, Model8_date, License_Number, Original_project_id);
+            return this.Update(Original_project_id, project_name, governorate_fk, Civil_Defense_Approval_status, Environmental_Approval_status, Traffic_Study_Status, Model_8_Status, Petroleum_Ministry_Approval_status, Civil_Aviation_Approval_status, land_fk, Transaction_number, Contract_expiry_date, Total_stores, Total_rented, Total_Not_rented, Secured_certificate, Architectural_and_Structural_Board, Reconciliation_Form_Stamp, Consultant_Surveying, Name_Projects, Civil_Defense_Study_status, Model8_date, License_Number, Transaction_date, Original_project_id);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -19005,6 +19100,7 @@ WHERE        (project_id = @project_id)";
                     string Civil_Defense_Study_status, 
                     string Model8_date, 
                     string License_Number, 
+                    string Transaction_date, 
                     string project_id) {
             global::System.Data.SqlClient.SqlCommand command = this.CommandCollection[3];
             if ((project_name == null)) {
@@ -19139,11 +19235,17 @@ WHERE        (project_id = @project_id)";
             else {
                 command.Parameters[21].Value = ((string)(License_Number));
             }
+            if ((Transaction_date == null)) {
+                command.Parameters[22].Value = global::System.DBNull.Value;
+            }
+            else {
+                command.Parameters[22].Value = ((string)(Transaction_date));
+            }
             if ((project_id == null)) {
                 throw new global::System.ArgumentNullException("project_id");
             }
             else {
-                command.Parameters[22].Value = ((string)(project_id));
+                command.Parameters[23].Value = ((string)(project_id));
             }
             global::System.Data.ConnectionState previousConnectionState = command.Connection.State;
             if (((command.Connection.State & global::System.Data.ConnectionState.Open) 
@@ -19292,9 +19394,6 @@ WHERE        (project_id = @project_id)";
             tableMapping.ColumnMappings.Add("contract_type", "contract_type");
             tableMapping.ColumnMappings.Add("contract_status", "contract_status");
             tableMapping.ColumnMappings.Add("council_of_ministers_decision", "council_of_ministers_decision");
-            tableMapping.ColumnMappings.Add("council_of_ministers_decision_Date", "council_of_ministers_decision_Date");
-            tableMapping.ColumnMappings.Add("contract_signing_date", "contract_signing_date");
-            tableMapping.ColumnMappings.Add("franchise_Contract_Duration", "franchise_Contract_Duration");
             tableMapping.ColumnMappings.Add("number_of_exits", "number_of_exits");
             tableMapping.ColumnMappings.Add("road_length", "road_length");
             tableMapping.ColumnMappings.Add("road_length_including_branches", "road_length_including_branches");
@@ -19304,63 +19403,67 @@ WHERE        (project_id = @project_id)";
             tableMapping.ColumnMappings.Add("contract_image", "contract_image");
             tableMapping.ColumnMappings.Add("council_of_ministers_decision_Image", "council_of_ministers_decision_Image");
             tableMapping.ColumnMappings.Add("contract_duration", "contract_duration");
-            tableMapping.ColumnMappings.Add("contract_end_date", "contract_end_date");
             tableMapping.ColumnMappings.Add("nature_of_operation", "nature_of_operation");
             tableMapping.ColumnMappings.Add("company_responsibility", "company_responsibility");
             tableMapping.ColumnMappings.Add("additional_gates", "additional_gates");
             tableMapping.ColumnMappings.Add("right_of_way", "right_of_way");
             tableMapping.ColumnMappings.Add("Description_of_the_route_from", "Description_of_the_route_from");
             tableMapping.ColumnMappings.Add("Description_of_the_route_to", "Description_of_the_route_to");
+            tableMapping.ColumnMappings.Add("notes", "notes");
+            tableMapping.ColumnMappings.Add("council_of_ministers_decision_Date", "council_of_ministers_decision_Date");
+            tableMapping.ColumnMappings.Add("contract_signing_date", "contract_signing_date");
+            tableMapping.ColumnMappings.Add("franchise_Contract_Duration", "franchise_Contract_Duration");
+            tableMapping.ColumnMappings.Add("contract_end_date", "contract_end_date");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = "DELETE FROM [dbo].[roads] WHERE (([road_id] = @Original_road_id) AND ((@IsNull_ro" +
-                "ad_name = 1 AND [road_name] IS NULL) OR ([road_name] = @Original_road_name)) AND" +
-                " ((@IsNull_Toll_Booth_Count = 1 AND [Toll_Booth_Count] IS NULL) OR ([Toll_Booth_" +
-                "Count] = @Original_Toll_Booth_Count)) AND ((@IsNull_Administrative_Affiliation =" +
-                " 1 AND [Administrative_Affiliation] IS NULL) OR ([Administrative_Affiliation] = " +
-                "@Original_Administrative_Affiliation)) AND ((@IsNull_Financial_Affiliation = 1 A" +
-                "ND [Financial_Affiliation] IS NULL) OR ([Financial_Affiliation] = @Original_Fina" +
-                "ncial_Affiliation)) AND ((@IsNull_contract_type = 1 AND [contract_type] IS NULL)" +
-                " OR ([contract_type] = @Original_contract_type)) AND ((@IsNull_contract_status =" +
-                " 1 AND [contract_status] IS NULL) OR ([contract_status] = @Original_contract_sta" +
-                "tus)) AND ((@IsNull_council_of_ministers_decision = 1 AND [council_of_ministers_" +
-                "decision] IS NULL) OR ([council_of_ministers_decision] = @Original_council_of_mi" +
-                "nisters_decision)) AND ((@IsNull_council_of_ministers_decision_Date = 1 AND [cou" +
-                "ncil_of_ministers_decision_Date] IS NULL) OR ([council_of_ministers_decision_Dat" +
-                "e] = @Original_council_of_ministers_decision_Date)) AND ((@IsNull_contract_signi" +
-                "ng_date = 1 AND [contract_signing_date] IS NULL) OR ([contract_signing_date] = @" +
-                "Original_contract_signing_date)) AND ((@IsNull_franchise_Contract_Duration = 1 A" +
-                "ND [franchise_Contract_Duration] IS NULL) OR ([franchise_Contract_Duration] = @O" +
-                "riginal_franchise_Contract_Duration)) AND ((@IsNull_number_of_exits = 1 AND [num" +
-                "ber_of_exits] IS NULL) OR ([number_of_exits] = @Original_number_of_exits)) AND (" +
-                "(@IsNull_road_length = 1 AND [road_length] IS NULL) OR ([road_length] = @Origina" +
-                "l_road_length)) AND ((@IsNull_road_length_including_branches = 1 AND [road_lengt" +
-                "h_including_branches] IS NULL) OR ([road_length_including_branches] = @Original_" +
-                "road_length_including_branches)) AND ((@IsNull_number_of_operation_staff = 1 AND" +
-                " [number_of_operation_staff] IS NULL) OR ([number_of_operation_staff] = @Origina" +
-                "l_number_of_operation_staff)) AND ((@IsNull_company_percentage = 1 AND [company_" +
-                "percentage] IS NULL) OR ([company_percentage] = @Original_company_percentage)) A" +
-                "ND ((@IsNull_road_authority_percentage = 1 AND [road_authority_percentage] IS NU" +
-                "LL) OR ([road_authority_percentage] = @Original_road_authority_percentage)) AND " +
-                "((@IsNull_contract_image = 1 AND [contract_image] IS NULL) OR ([contract_image] " +
-                "= @Original_contract_image)) AND ((@IsNull_council_of_ministers_decision_Image =" +
-                " 1 AND [council_of_ministers_decision_Image] IS NULL) OR ([council_of_ministers_" +
-                "decision_Image] = @Original_council_of_ministers_decision_Image)) AND ((@IsNull_" +
-                "contract_duration = 1 AND [contract_duration] IS NULL) OR ([contract_duration] =" +
-                " @Original_contract_duration)) AND ((@IsNull_contract_end_date = 1 AND [contract" +
-                "_end_date] IS NULL) OR ([contract_end_date] = @Original_contract_end_date)) AND " +
-                "((@IsNull_nature_of_operation = 1 AND [nature_of_operation] IS NULL) OR ([nature" +
-                "_of_operation] = @Original_nature_of_operation)) AND ((@IsNull_company_responsib" +
-                "ility = 1 AND [company_responsibility] IS NULL) OR ([company_responsibility] = @" +
-                "Original_company_responsibility)) AND ((@IsNull_additional_gates = 1 AND [additi" +
-                "onal_gates] IS NULL) OR ([additional_gates] = @Original_additional_gates)) AND (" +
-                "(@IsNull_right_of_way = 1 AND [right_of_way] IS NULL) OR ([right_of_way] = @Orig" +
-                "inal_right_of_way)) AND ((@IsNull_Description_of_the_route_from = 1 AND [Descrip" +
-                "tion_of_the_route_from] IS NULL) OR ([Description_of_the_route_from] = @Original" +
-                "_Description_of_the_route_from)) AND ((@IsNull_Description_of_the_route_to = 1 A" +
-                "ND [Description_of_the_route_to] IS NULL) OR ([Description_of_the_route_to] = @O" +
-                "riginal_Description_of_the_route_to)))";
+            this._adapter.DeleteCommand.CommandText = "DELETE FROM [roads] WHERE (([road_id] = @Original_road_id) AND ((@IsNull_road_nam" +
+                "e = 1 AND [road_name] IS NULL) OR ([road_name] = @Original_road_name)) AND ((@Is" +
+                "Null_Toll_Booth_Count = 1 AND [Toll_Booth_Count] IS NULL) OR ([Toll_Booth_Count]" +
+                " = @Original_Toll_Booth_Count)) AND ((@IsNull_Administrative_Affiliation = 1 AND" +
+                " [Administrative_Affiliation] IS NULL) OR ([Administrative_Affiliation] = @Origi" +
+                "nal_Administrative_Affiliation)) AND ((@IsNull_Financial_Affiliation = 1 AND [Fi" +
+                "nancial_Affiliation] IS NULL) OR ([Financial_Affiliation] = @Original_Financial_" +
+                "Affiliation)) AND ((@IsNull_contract_type = 1 AND [contract_type] IS NULL) OR ([" +
+                "contract_type] = @Original_contract_type)) AND ((@IsNull_contract_status = 1 AND" +
+                " [contract_status] IS NULL) OR ([contract_status] = @Original_contract_status)) " +
+                "AND ((@IsNull_council_of_ministers_decision = 1 AND [council_of_ministers_decisi" +
+                "on] IS NULL) OR ([council_of_ministers_decision] = @Original_council_of_minister" +
+                "s_decision)) AND ((@IsNull_council_of_ministers_decision_Date = 1 AND [council_o" +
+                "f_ministers_decision_Date] IS NULL) OR ([council_of_ministers_decision_Date] = @" +
+                "Original_council_of_ministers_decision_Date)) AND ((@IsNull_contract_signing_dat" +
+                "e = 1 AND [contract_signing_date] IS NULL) OR ([contract_signing_date] = @Origin" +
+                "al_contract_signing_date)) AND ((@IsNull_franchise_Contract_Duration = 1 AND [fr" +
+                "anchise_Contract_Duration] IS NULL) OR ([franchise_Contract_Duration] = @Origina" +
+                "l_franchise_Contract_Duration)) AND ((@IsNull_number_of_exits = 1 AND [number_of" +
+                "_exits] IS NULL) OR ([number_of_exits] = @Original_number_of_exits)) AND ((@IsNu" +
+                "ll_road_length = 1 AND [road_length] IS NULL) OR ([road_length] = @Original_road" +
+                "_length)) AND ((@IsNull_road_length_including_branches = 1 AND [road_length_incl" +
+                "uding_branches] IS NULL) OR ([road_length_including_branches] = @Original_road_l" +
+                "ength_including_branches)) AND ((@IsNull_number_of_operation_staff = 1 AND [numb" +
+                "er_of_operation_staff] IS NULL) OR ([number_of_operation_staff] = @Original_numb" +
+                "er_of_operation_staff)) AND ((@IsNull_company_percentage = 1 AND [company_percen" +
+                "tage] IS NULL) OR ([company_percentage] = @Original_company_percentage)) AND ((@" +
+                "IsNull_road_authority_percentage = 1 AND [road_authority_percentage] IS NULL) OR" +
+                " ([road_authority_percentage] = @Original_road_authority_percentage)) AND ((@IsN" +
+                "ull_contract_image = 1 AND [contract_image] IS NULL) OR ([contract_image] = @Ori" +
+                "ginal_contract_image)) AND ((@IsNull_council_of_ministers_decision_Image = 1 AND" +
+                " [council_of_ministers_decision_Image] IS NULL) OR ([council_of_ministers_decisi" +
+                "on_Image] = @Original_council_of_ministers_decision_Image)) AND ((@IsNull_contra" +
+                "ct_duration = 1 AND [contract_duration] IS NULL) OR ([contract_duration] = @Orig" +
+                "inal_contract_duration)) AND ((@IsNull_contract_end_date = 1 AND [contract_end_d" +
+                "ate] IS NULL) OR ([contract_end_date] = @Original_contract_end_date)) AND ((@IsN" +
+                "ull_nature_of_operation = 1 AND [nature_of_operation] IS NULL) OR ([nature_of_op" +
+                "eration] = @Original_nature_of_operation)) AND ((@IsNull_company_responsibility " +
+                "= 1 AND [company_responsibility] IS NULL) OR ([company_responsibility] = @Origin" +
+                "al_company_responsibility)) AND ((@IsNull_additional_gates = 1 AND [additional_g" +
+                "ates] IS NULL) OR ([additional_gates] = @Original_additional_gates)) AND ((@IsNu" +
+                "ll_right_of_way = 1 AND [right_of_way] IS NULL) OR ([right_of_way] = @Original_r" +
+                "ight_of_way)) AND ((@IsNull_Description_of_the_route_from = 1 AND [Description_o" +
+                "f_the_route_from] IS NULL) OR ([Description_of_the_route_from] = @Original_Descr" +
+                "iption_of_the_route_from)) AND ((@IsNull_Description_of_the_route_to = 1 AND [De" +
+                "scription_of_the_route_to] IS NULL) OR ([Description_of_the_route_to] = @Origina" +
+                "l_Description_of_the_route_to)))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_road_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_road_name", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_name", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
@@ -19378,11 +19481,11 @@ WHERE        (project_id = @project_id)";
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_council_of_ministers_decision", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_council_of_ministers_decision", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_council_of_ministers_decision_Date", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_council_of_ministers_decision_Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_council_of_ministers_decision_Date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_contract_signing_date", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_signing_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_signing_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_franchise_Contract_Duration", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_franchise_Contract_Duration", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_franchise_Contract_Duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_number_of_exits", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_number_of_exits", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_road_length", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_length", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
@@ -19402,7 +19505,7 @@ WHERE        (project_id = @project_id)";
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_contract_duration", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_contract_end_date", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_end_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_end_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_nature_of_operation", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_nature_of_operation", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_company_responsibility", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "company_responsibility", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
@@ -19417,31 +19520,31 @@ WHERE        (project_id = @project_id)";
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Description_of_the_route_to", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Description_of_the_route_to", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = "INSERT INTO [dbo].[roads] ([road_id], [road_name], [Toll_Booth_Count], [Administr" +
-                "ative_Affiliation], [Financial_Affiliation], [contract_type], [contract_status]," +
-                " [council_of_ministers_decision], [council_of_ministers_decision_Date], [contrac" +
-                "t_signing_date], [franchise_Contract_Duration], [number_of_exits], [road_length]" +
-                ", [road_length_including_branches], [number_of_operation_staff], [company_percen" +
-                "tage], [road_authority_percentage], [contract_image], [council_of_ministers_deci" +
-                "sion_Image], [contract_duration], [contract_end_date], [nature_of_operation], [c" +
-                "ompany_responsibility], [additional_gates], [right_of_way], [Description_of_the_" +
-                "route_from], [Description_of_the_route_to]) VALUES (@road_id, @road_name, @Toll_" +
-                "Booth_Count, @Administrative_Affiliation, @Financial_Affiliation, @contract_type" +
-                ", @contract_status, @council_of_ministers_decision, @council_of_ministers_decisi" +
-                "on_Date, @contract_signing_date, @franchise_Contract_Duration, @number_of_exits," +
-                " @road_length, @road_length_including_branches, @number_of_operation_staff, @com" +
-                "pany_percentage, @road_authority_percentage, @contract_image, @council_of_minist" +
-                "ers_decision_Image, @contract_duration, @contract_end_date, @nature_of_operation" +
-                ", @company_responsibility, @additional_gates, @right_of_way, @Description_of_the" +
-                "_route_from, @Description_of_the_route_to);\r\nSELECT road_id, road_name, Toll_Boo" +
-                "th_Count, Administrative_Affiliation, Financial_Affiliation, contract_type, cont" +
-                "ract_status, council_of_ministers_decision, council_of_ministers_decision_Date, " +
-                "contract_signing_date, franchise_Contract_Duration, number_of_exits, road_length" +
-                ", road_length_including_branches, number_of_operation_staff, company_percentage," +
-                " road_authority_percentage, contract_image, council_of_ministers_decision_Image," +
-                " contract_duration, contract_end_date, nature_of_operation, company_responsibili" +
-                "ty, additional_gates, right_of_way, Description_of_the_route_from, Description_o" +
-                "f_the_route_to FROM roads WHERE (road_id = @road_id)";
+            this._adapter.InsertCommand.CommandText = "INSERT INTO [roads] ([road_id], [road_name], [Toll_Booth_Count], [Administrative_" +
+                "Affiliation], [Financial_Affiliation], [contract_type], [contract_status], [coun" +
+                "cil_of_ministers_decision], [council_of_ministers_decision_Date], [contract_sign" +
+                "ing_date], [franchise_Contract_Duration], [number_of_exits], [road_length], [roa" +
+                "d_length_including_branches], [number_of_operation_staff], [company_percentage]," +
+                " [road_authority_percentage], [contract_image], [council_of_ministers_decision_I" +
+                "mage], [contract_duration], [contract_end_date], [nature_of_operation], [company" +
+                "_responsibility], [additional_gates], [right_of_way], [Description_of_the_route_" +
+                "from], [Description_of_the_route_to], [notes]) VALUES (@road_id, @road_name, @To" +
+                "ll_Booth_Count, @Administrative_Affiliation, @Financial_Affiliation, @contract_t" +
+                "ype, @contract_status, @council_of_ministers_decision, @council_of_ministers_dec" +
+                "ision_Date, @contract_signing_date, @franchise_Contract_Duration, @number_of_exi" +
+                "ts, @road_length, @road_length_including_branches, @number_of_operation_staff, @" +
+                "company_percentage, @road_authority_percentage, @contract_image, @council_of_min" +
+                "isters_decision_Image, @contract_duration, @contract_end_date, @nature_of_operat" +
+                "ion, @company_responsibility, @additional_gates, @right_of_way, @Description_of_" +
+                "the_route_from, @Description_of_the_route_to, @notes);\r\nSELECT road_id, road_nam" +
+                "e, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation, contract" +
+                "_type, contract_status, council_of_ministers_decision, council_of_ministers_deci" +
+                "sion_Date, contract_signing_date, franchise_Contract_Duration, number_of_exits, " +
+                "road_length, road_length_including_branches, number_of_operation_staff, company_" +
+                "percentage, road_authority_percentage, contract_image, council_of_ministers_deci" +
+                "sion_Image, contract_duration, contract_end_date, nature_of_operation, company_r" +
+                "esponsibility, additional_gates, right_of_way, Description_of_the_route_from, De" +
+                "scription_of_the_route_to, notes FROM roads WHERE (road_id = @road_id)";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_name", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_name", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19451,9 +19554,9 @@ WHERE        (project_id = @project_id)";
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_type", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_type", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@number_of_exits", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_length", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length_including_branches", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_length_including_branches", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19463,87 +19566,88 @@ WHERE        (project_id = @project_id)";
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_image", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_image", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Image", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Image", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_end_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_end_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@nature_of_operation", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@company_responsibility", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "company_responsibility", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@additional_gates", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "additional_gates", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@right_of_way", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "right_of_way", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Description_of_the_route_from", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Description_of_the_route_from", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Description_of_the_route_to", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Description_of_the_route_to", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@notes", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "notes", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = "UPDATE [dbo].[roads] SET [road_id] = @road_id, [road_name] = @road_name, [Toll_Bo" +
-                "oth_Count] = @Toll_Booth_Count, [Administrative_Affiliation] = @Administrative_A" +
-                "ffiliation, [Financial_Affiliation] = @Financial_Affiliation, [contract_type] = " +
-                "@contract_type, [contract_status] = @contract_status, [council_of_ministers_deci" +
-                "sion] = @council_of_ministers_decision, [council_of_ministers_decision_Date] = @" +
-                "council_of_ministers_decision_Date, [contract_signing_date] = @contract_signing_" +
-                "date, [franchise_Contract_Duration] = @franchise_Contract_Duration, [number_of_e" +
-                "xits] = @number_of_exits, [road_length] = @road_length, [road_length_including_b" +
-                "ranches] = @road_length_including_branches, [number_of_operation_staff] = @numbe" +
-                "r_of_operation_staff, [company_percentage] = @company_percentage, [road_authorit" +
-                "y_percentage] = @road_authority_percentage, [contract_image] = @contract_image, " +
-                "[council_of_ministers_decision_Image] = @council_of_ministers_decision_Image, [c" +
-                "ontract_duration] = @contract_duration, [contract_end_date] = @contract_end_date" +
-                ", [nature_of_operation] = @nature_of_operation, [company_responsibility] = @comp" +
-                "any_responsibility, [additional_gates] = @additional_gates, [right_of_way] = @ri" +
-                "ght_of_way, [Description_of_the_route_from] = @Description_of_the_route_from, [D" +
-                "escription_of_the_route_to] = @Description_of_the_route_to WHERE (([road_id] = @" +
-                "Original_road_id) AND ((@IsNull_road_name = 1 AND [road_name] IS NULL) OR ([road" +
-                "_name] = @Original_road_name)) AND ((@IsNull_Toll_Booth_Count = 1 AND [Toll_Boot" +
-                "h_Count] IS NULL) OR ([Toll_Booth_Count] = @Original_Toll_Booth_Count)) AND ((@I" +
-                "sNull_Administrative_Affiliation = 1 AND [Administrative_Affiliation] IS NULL) O" +
-                "R ([Administrative_Affiliation] = @Original_Administrative_Affiliation)) AND ((@" +
-                "IsNull_Financial_Affiliation = 1 AND [Financial_Affiliation] IS NULL) OR ([Finan" +
-                "cial_Affiliation] = @Original_Financial_Affiliation)) AND ((@IsNull_contract_typ" +
-                "e = 1 AND [contract_type] IS NULL) OR ([contract_type] = @Original_contract_type" +
-                ")) AND ((@IsNull_contract_status = 1 AND [contract_status] IS NULL) OR ([contrac" +
-                "t_status] = @Original_contract_status)) AND ((@IsNull_council_of_ministers_decis" +
-                "ion = 1 AND [council_of_ministers_decision] IS NULL) OR ([council_of_ministers_d" +
-                "ecision] = @Original_council_of_ministers_decision)) AND ((@IsNull_council_of_mi" +
-                "nisters_decision_Date = 1 AND [council_of_ministers_decision_Date] IS NULL) OR (" +
-                "[council_of_ministers_decision_Date] = @Original_council_of_ministers_decision_D" +
-                "ate)) AND ((@IsNull_contract_signing_date = 1 AND [contract_signing_date] IS NUL" +
-                "L) OR ([contract_signing_date] = @Original_contract_signing_date)) AND ((@IsNull" +
-                "_franchise_Contract_Duration = 1 AND [franchise_Contract_Duration] IS NULL) OR (" +
-                "[franchise_Contract_Duration] = @Original_franchise_Contract_Duration)) AND ((@I" +
-                "sNull_number_of_exits = 1 AND [number_of_exits] IS NULL) OR ([number_of_exits] =" +
-                " @Original_number_of_exits)) AND ((@IsNull_road_length = 1 AND [road_length] IS " +
-                "NULL) OR ([road_length] = @Original_road_length)) AND ((@IsNull_road_length_incl" +
-                "uding_branches = 1 AND [road_length_including_branches] IS NULL) OR ([road_lengt" +
-                "h_including_branches] = @Original_road_length_including_branches)) AND ((@IsNull" +
-                "_number_of_operation_staff = 1 AND [number_of_operation_staff] IS NULL) OR ([num" +
-                "ber_of_operation_staff] = @Original_number_of_operation_staff)) AND ((@IsNull_co" +
-                "mpany_percentage = 1 AND [company_percentage] IS NULL) OR ([company_percentage] " +
-                "= @Original_company_percentage)) AND ((@IsNull_road_authority_percentage = 1 AND" +
-                " [road_authority_percentage] IS NULL) OR ([road_authority_percentage] = @Origina" +
-                "l_road_authority_percentage)) AND ((@IsNull_contract_image = 1 AND [contract_ima" +
-                "ge] IS NULL) OR ([contract_image] = @Original_contract_image)) AND ((@IsNull_cou" +
-                "ncil_of_ministers_decision_Image = 1 AND [council_of_ministers_decision_Image] I" +
-                "S NULL) OR ([council_of_ministers_decision_Image] = @Original_council_of_ministe" +
-                "rs_decision_Image)) AND ((@IsNull_contract_duration = 1 AND [contract_duration] " +
-                "IS NULL) OR ([contract_duration] = @Original_contract_duration)) AND ((@IsNull_c" +
-                "ontract_end_date = 1 AND [contract_end_date] IS NULL) OR ([contract_end_date] = " +
-                "@Original_contract_end_date)) AND ((@IsNull_nature_of_operation = 1 AND [nature_" +
-                "of_operation] IS NULL) OR ([nature_of_operation] = @Original_nature_of_operation" +
-                ")) AND ((@IsNull_company_responsibility = 1 AND [company_responsibility] IS NULL" +
-                ") OR ([company_responsibility] = @Original_company_responsibility)) AND ((@IsNul" +
-                "l_additional_gates = 1 AND [additional_gates] IS NULL) OR ([additional_gates] = " +
-                "@Original_additional_gates)) AND ((@IsNull_right_of_way = 1 AND [right_of_way] I" +
-                "S NULL) OR ([right_of_way] = @Original_right_of_way)) AND ((@IsNull_Description_" +
-                "of_the_route_from = 1 AND [Description_of_the_route_from] IS NULL) OR ([Descript" +
-                "ion_of_the_route_from] = @Original_Description_of_the_route_from)) AND ((@IsNull" +
-                "_Description_of_the_route_to = 1 AND [Description_of_the_route_to] IS NULL) OR (" +
-                "[Description_of_the_route_to] = @Original_Description_of_the_route_to)));\r\nSELEC" +
-                "T road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Af" +
-                "filiation, contract_type, contract_status, council_of_ministers_decision, counci" +
-                "l_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration" +
-                ", number_of_exits, road_length, road_length_including_branches, number_of_operat" +
-                "ion_staff, company_percentage, road_authority_percentage, contract_image, counci" +
-                "l_of_ministers_decision_Image, contract_duration, contract_end_date, nature_of_o" +
-                "peration, company_responsibility, additional_gates, right_of_way, Description_of" +
-                "_the_route_from, Description_of_the_route_to FROM roads WHERE (road_id = @road_i" +
-                "d)";
+            this._adapter.UpdateCommand.CommandText = "UPDATE [roads] SET [road_id] = @road_id, [road_name] = @road_name, [Toll_Booth_Co" +
+                "unt] = @Toll_Booth_Count, [Administrative_Affiliation] = @Administrative_Affilia" +
+                "tion, [Financial_Affiliation] = @Financial_Affiliation, [contract_type] = @contr" +
+                "act_type, [contract_status] = @contract_status, [council_of_ministers_decision] " +
+                "= @council_of_ministers_decision, [council_of_ministers_decision_Date] = @counci" +
+                "l_of_ministers_decision_Date, [contract_signing_date] = @contract_signing_date, " +
+                "[franchise_Contract_Duration] = @franchise_Contract_Duration, [number_of_exits] " +
+                "= @number_of_exits, [road_length] = @road_length, [road_length_including_branche" +
+                "s] = @road_length_including_branches, [number_of_operation_staff] = @number_of_o" +
+                "peration_staff, [company_percentage] = @company_percentage, [road_authority_perc" +
+                "entage] = @road_authority_percentage, [contract_image] = @contract_image, [counc" +
+                "il_of_ministers_decision_Image] = @council_of_ministers_decision_Image, [contrac" +
+                "t_duration] = @contract_duration, [contract_end_date] = @contract_end_date, [nat" +
+                "ure_of_operation] = @nature_of_operation, [company_responsibility] = @company_re" +
+                "sponsibility, [additional_gates] = @additional_gates, [right_of_way] = @right_of" +
+                "_way, [Description_of_the_route_from] = @Description_of_the_route_from, [Descrip" +
+                "tion_of_the_route_to] = @Description_of_the_route_to, [notes] = @notes WHERE (([" +
+                "road_id] = @Original_road_id) AND ((@IsNull_road_name = 1 AND [road_name] IS NUL" +
+                "L) OR ([road_name] = @Original_road_name)) AND ((@IsNull_Toll_Booth_Count = 1 AN" +
+                "D [Toll_Booth_Count] IS NULL) OR ([Toll_Booth_Count] = @Original_Toll_Booth_Coun" +
+                "t)) AND ((@IsNull_Administrative_Affiliation = 1 AND [Administrative_Affiliation" +
+                "] IS NULL) OR ([Administrative_Affiliation] = @Original_Administrative_Affiliati" +
+                "on)) AND ((@IsNull_Financial_Affiliation = 1 AND [Financial_Affiliation] IS NULL" +
+                ") OR ([Financial_Affiliation] = @Original_Financial_Affiliation)) AND ((@IsNull_" +
+                "contract_type = 1 AND [contract_type] IS NULL) OR ([contract_type] = @Original_c" +
+                "ontract_type)) AND ((@IsNull_contract_status = 1 AND [contract_status] IS NULL) " +
+                "OR ([contract_status] = @Original_contract_status)) AND ((@IsNull_council_of_min" +
+                "isters_decision = 1 AND [council_of_ministers_decision] IS NULL) OR ([council_of" +
+                "_ministers_decision] = @Original_council_of_ministers_decision)) AND ((@IsNull_c" +
+                "ouncil_of_ministers_decision_Date = 1 AND [council_of_ministers_decision_Date] I" +
+                "S NULL) OR ([council_of_ministers_decision_Date] = @Original_council_of_minister" +
+                "s_decision_Date)) AND ((@IsNull_contract_signing_date = 1 AND [contract_signing_" +
+                "date] IS NULL) OR ([contract_signing_date] = @Original_contract_signing_date)) A" +
+                "ND ((@IsNull_franchise_Contract_Duration = 1 AND [franchise_Contract_Duration] I" +
+                "S NULL) OR ([franchise_Contract_Duration] = @Original_franchise_Contract_Duratio" +
+                "n)) AND ((@IsNull_number_of_exits = 1 AND [number_of_exits] IS NULL) OR ([number" +
+                "_of_exits] = @Original_number_of_exits)) AND ((@IsNull_road_length = 1 AND [road" +
+                "_length] IS NULL) OR ([road_length] = @Original_road_length)) AND ((@IsNull_road" +
+                "_length_including_branches = 1 AND [road_length_including_branches] IS NULL) OR " +
+                "([road_length_including_branches] = @Original_road_length_including_branches)) A" +
+                "ND ((@IsNull_number_of_operation_staff = 1 AND [number_of_operation_staff] IS NU" +
+                "LL) OR ([number_of_operation_staff] = @Original_number_of_operation_staff)) AND " +
+                "((@IsNull_company_percentage = 1 AND [company_percentage] IS NULL) OR ([company_" +
+                "percentage] = @Original_company_percentage)) AND ((@IsNull_road_authority_percen" +
+                "tage = 1 AND [road_authority_percentage] IS NULL) OR ([road_authority_percentage" +
+                "] = @Original_road_authority_percentage)) AND ((@IsNull_contract_image = 1 AND [" +
+                "contract_image] IS NULL) OR ([contract_image] = @Original_contract_image)) AND (" +
+                "(@IsNull_council_of_ministers_decision_Image = 1 AND [council_of_ministers_decis" +
+                "ion_Image] IS NULL) OR ([council_of_ministers_decision_Image] = @Original_counci" +
+                "l_of_ministers_decision_Image)) AND ((@IsNull_contract_duration = 1 AND [contrac" +
+                "t_duration] IS NULL) OR ([contract_duration] = @Original_contract_duration)) AND" +
+                " ((@IsNull_contract_end_date = 1 AND [contract_end_date] IS NULL) OR ([contract_" +
+                "end_date] = @Original_contract_end_date)) AND ((@IsNull_nature_of_operation = 1 " +
+                "AND [nature_of_operation] IS NULL) OR ([nature_of_operation] = @Original_nature_" +
+                "of_operation)) AND ((@IsNull_company_responsibility = 1 AND [company_responsibil" +
+                "ity] IS NULL) OR ([company_responsibility] = @Original_company_responsibility)) " +
+                "AND ((@IsNull_additional_gates = 1 AND [additional_gates] IS NULL) OR ([addition" +
+                "al_gates] = @Original_additional_gates)) AND ((@IsNull_right_of_way = 1 AND [rig" +
+                "ht_of_way] IS NULL) OR ([right_of_way] = @Original_right_of_way)) AND ((@IsNull_" +
+                "Description_of_the_route_from = 1 AND [Description_of_the_route_from] IS NULL) O" +
+                "R ([Description_of_the_route_from] = @Original_Description_of_the_route_from)) A" +
+                "ND ((@IsNull_Description_of_the_route_to = 1 AND [Description_of_the_route_to] I" +
+                "S NULL) OR ([Description_of_the_route_to] = @Original_Description_of_the_route_t" +
+                "o)));\r\nSELECT road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, " +
+                "Financial_Affiliation, contract_type, contract_status, council_of_ministers_deci" +
+                "sion, council_of_ministers_decision_Date, contract_signing_date, franchise_Contr" +
+                "act_Duration, number_of_exits, road_length, road_length_including_branches, numb" +
+                "er_of_operation_staff, company_percentage, road_authority_percentage, contract_i" +
+                "mage, council_of_ministers_decision_Image, contract_duration, contract_end_date," +
+                " nature_of_operation, company_responsibility, additional_gates, right_of_way, De" +
+                "scription_of_the_route_from, Description_of_the_route_to, notes FROM roads WHERE" +
+                " (road_id = @road_id)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_name", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_name", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19553,9 +19657,9 @@ WHERE        (project_id = @project_id)";
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_type", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_type", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@number_of_exits", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_length", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length_including_branches", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_length_including_branches", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19565,13 +19669,14 @@ WHERE        (project_id = @project_id)";
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_image", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_image", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Image", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Image", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_end_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_end_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@nature_of_operation", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@company_responsibility", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "company_responsibility", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@additional_gates", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "additional_gates", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@right_of_way", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "right_of_way", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Description_of_the_route_from", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Description_of_the_route_from", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Description_of_the_route_to", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Description_of_the_route_to", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@notes", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "notes", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_road_id", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_road_name", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_name", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_road_name", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_name", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -19588,11 +19693,11 @@ WHERE        (project_id = @project_id)";
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_council_of_ministers_decision", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_council_of_ministers_decision", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_council_of_ministers_decision_Date", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_council_of_ministers_decision_Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_council_of_ministers_decision_Date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_contract_signing_date", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_signing_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_signing_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_franchise_Contract_Duration", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_franchise_Contract_Duration", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_franchise_Contract_Duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_number_of_exits", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_number_of_exits", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_road_length", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "road_length", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
@@ -19612,7 +19717,7 @@ WHERE        (project_id = @project_id)";
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_contract_duration", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_duration", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_contract_end_date", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_end_date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_contract_end_date", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_nature_of_operation", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_nature_of_operation", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_company_responsibility", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "company_responsibility", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
@@ -19640,7 +19745,15 @@ WHERE        (project_id = @project_id)";
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[6];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = @"SELECT road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation, contract_type, contract_status, council_of_ministers_decision, council_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration, number_of_exits, road_length, road_length_including_branches, number_of_operation_staff, company_percentage, road_authority_percentage, contract_image, council_of_ministers_decision_Image, contract_duration, contract_end_date, nature_of_operation, company_responsibility, additional_gates, right_of_way, Description_of_the_route_from, Description_of_the_route_to FROM dbo.roads";
+            this._commandCollection[0].CommandText = @"SELECT road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation,
+       contract_type, contract_status, council_of_ministers_decision,
+       council_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration,
+       number_of_exits, road_length, road_length_including_branches, number_of_operation_staff,
+       company_percentage, road_authority_percentage, contract_image,
+       council_of_ministers_decision_Image, contract_duration, contract_end_date,
+       nature_of_operation, company_responsibility, additional_gates, right_of_way,
+       Description_of_the_route_from, Description_of_the_route_to, notes
+FROM roads";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[1].Connection = this.Connection;
@@ -19649,13 +19762,11 @@ WHERE        (project_id = @project_id)";
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_id", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[2].Connection = this.Connection;
-            this._commandCollection[2].CommandText = @"SELECT road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation, contract_type, contract_status, council_of_ministers_decision, council_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration, number_of_exits, road_length, road_length_including_branches, number_of_operation_staff, company_percentage, road_authority_percentage, contract_image, council_of_ministers_decision_Image, Description_of_the_route_from, Description_of_the_route_to, additional_gates, company_responsibility, contract_duration, contract_end_date, nature_of_operation, right_of_way FROM roads
-";
+            this._commandCollection[2].CommandText = @"SELECT Administrative_Affiliation, Description_of_the_route_from, Description_of_the_route_to, Financial_Affiliation, Toll_Booth_Count, additional_gates, company_percentage, company_responsibility, contract_duration, contract_end_date, contract_image, contract_signing_date, contract_status, contract_type, council_of_ministers_decision, council_of_ministers_decision_Date, council_of_ministers_decision_Image, franchise_Contract_Duration, nature_of_operation, notes, number_of_exits, number_of_operation_staff, right_of_way, road_authority_percentage, road_id, road_length, road_length_including_branches, road_name FROM roads";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[3] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[3].Connection = this.Connection;
-            this._commandCollection[3].CommandText = @"SELECT road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation, contract_type, contract_status, council_of_ministers_decision, council_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration, number_of_exits, road_length, road_length_including_branches, number_of_operation_staff, company_percentage, road_authority_percentage, contract_image, council_of_ministers_decision_Image, Description_of_the_route_from, Description_of_the_route_to, additional_gates, company_responsibility, contract_duration, contract_end_date, nature_of_operation, right_of_way FROM roads WHERE (road_id = @road_id)
-";
+            this._commandCollection[3].CommandText = @"SELECT Administrative_Affiliation, Description_of_the_route_from, Description_of_the_route_to, Financial_Affiliation, Toll_Booth_Count, additional_gates, company_percentage, company_responsibility, contract_duration, contract_end_date, contract_image, contract_signing_date, contract_status, contract_type, council_of_ministers_decision, council_of_ministers_decision_Date, council_of_ministers_decision_Image, franchise_Contract_Duration, nature_of_operation, notes, number_of_exits, number_of_operation_staff, right_of_way, road_authority_percentage, road_id, road_length, road_length_including_branches, road_name FROM roads WHERE (road_id = @road_id)";
             this._commandCollection[3].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[3].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_id", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4] = new global::System.Data.SqlClient.SqlCommand();
@@ -19671,9 +19782,9 @@ WHERE        (project_id = @project_id)";
             this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_type", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_type", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_status", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@number_of_exits", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_length", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[4].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length_including_branches", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_length_including_branches", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19694,9 +19805,9 @@ WHERE road_id= @road_id";
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_type", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_type", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_status", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@council_of_ministers_decision_Date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "council_of_ministers_decision_Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_signing_date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_signing_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@franchise_Contract_Duration", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "franchise_Contract_Duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@number_of_exits", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "number_of_exits", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_length", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_length_including_branches", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_length_including_branches", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -19710,7 +19821,7 @@ WHERE road_id= @road_id";
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@additional_gates", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "additional_gates", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@company_responsibility", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "company_responsibility", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_duration", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_duration", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_end_date", global::System.Data.SqlDbType.Date, 3, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@contract_end_date", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "contract_end_date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@nature_of_operation", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "nature_of_operation", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@right_of_way", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "right_of_way", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[5].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@road_id", global::System.Data.SqlDbType.NVarChar, 255, global::System.Data.ParameterDirection.Input, 0, 0, "road_id", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
@@ -19810,9 +19921,9 @@ WHERE road_id= @road_id";
                     string Original_contract_type, 
                     string Original_contract_status, 
                     string Original_council_of_ministers_decision, 
-                    global::System.Nullable<global::System.DateTime> Original_council_of_ministers_decision_Date, 
-                    global::System.Nullable<global::System.DateTime> Original_contract_signing_date, 
-                    global::System.Nullable<global::System.DateTime> Original_franchise_Contract_Duration, 
+                    string Original_council_of_ministers_decision_Date, 
+                    string Original_contract_signing_date, 
+                    string Original_franchise_Contract_Duration, 
                     string Original_number_of_exits, 
                     string Original_road_length, 
                     string Original_road_length_including_branches, 
@@ -19822,7 +19933,7 @@ WHERE road_id= @road_id";
                     string Original_contract_image, 
                     string Original_council_of_ministers_decision_Image, 
                     string Original_contract_duration, 
-                    global::System.Nullable<global::System.DateTime> Original_contract_end_date, 
+                    string Original_contract_end_date, 
                     string Original_nature_of_operation, 
                     string Original_company_responsibility, 
                     string Original_additional_gates, 
@@ -19891,29 +20002,29 @@ WHERE road_id= @road_id";
                 this.Adapter.DeleteCommand.Parameters[13].Value = ((object)(0));
                 this.Adapter.DeleteCommand.Parameters[14].Value = ((string)(Original_council_of_ministers_decision));
             }
-            if ((Original_council_of_ministers_decision_Date.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[15].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[16].Value = ((System.DateTime)(Original_council_of_ministers_decision_Date.Value));
-            }
-            else {
+            if ((Original_council_of_ministers_decision_Date == null)) {
                 this.Adapter.DeleteCommand.Parameters[15].Value = ((object)(1));
                 this.Adapter.DeleteCommand.Parameters[16].Value = global::System.DBNull.Value;
             }
-            if ((Original_contract_signing_date.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[17].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[18].Value = ((System.DateTime)(Original_contract_signing_date.Value));
-            }
             else {
+                this.Adapter.DeleteCommand.Parameters[15].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[16].Value = ((string)(Original_council_of_ministers_decision_Date));
+            }
+            if ((Original_contract_signing_date == null)) {
                 this.Adapter.DeleteCommand.Parameters[17].Value = ((object)(1));
                 this.Adapter.DeleteCommand.Parameters[18].Value = global::System.DBNull.Value;
             }
-            if ((Original_franchise_Contract_Duration.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[19].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[20].Value = ((System.DateTime)(Original_franchise_Contract_Duration.Value));
-            }
             else {
+                this.Adapter.DeleteCommand.Parameters[17].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[18].Value = ((string)(Original_contract_signing_date));
+            }
+            if ((Original_franchise_Contract_Duration == null)) {
                 this.Adapter.DeleteCommand.Parameters[19].Value = ((object)(1));
                 this.Adapter.DeleteCommand.Parameters[20].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[19].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[20].Value = ((string)(Original_franchise_Contract_Duration));
             }
             if ((Original_number_of_exits == null)) {
                 this.Adapter.DeleteCommand.Parameters[21].Value = ((object)(1));
@@ -19987,13 +20098,13 @@ WHERE road_id= @road_id";
                 this.Adapter.DeleteCommand.Parameters[37].Value = ((object)(0));
                 this.Adapter.DeleteCommand.Parameters[38].Value = ((string)(Original_contract_duration));
             }
-            if ((Original_contract_end_date.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[39].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[40].Value = ((System.DateTime)(Original_contract_end_date.Value));
-            }
-            else {
+            if ((Original_contract_end_date == null)) {
                 this.Adapter.DeleteCommand.Parameters[39].Value = ((object)(1));
                 this.Adapter.DeleteCommand.Parameters[40].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[39].Value = ((object)(0));
+                this.Adapter.DeleteCommand.Parameters[40].Value = ((string)(Original_contract_end_date));
             }
             if ((Original_nature_of_operation == null)) {
                 this.Adapter.DeleteCommand.Parameters[41].Value = ((object)(1));
@@ -20072,9 +20183,9 @@ WHERE road_id= @road_id";
                     string contract_type, 
                     string contract_status, 
                     string council_of_ministers_decision, 
-                    global::System.Nullable<global::System.DateTime> council_of_ministers_decision_Date, 
-                    global::System.Nullable<global::System.DateTime> contract_signing_date, 
-                    global::System.Nullable<global::System.DateTime> franchise_Contract_Duration, 
+                    string council_of_ministers_decision_Date, 
+                    string contract_signing_date, 
+                    string franchise_Contract_Duration, 
                     string number_of_exits, 
                     string road_length, 
                     string road_length_including_branches, 
@@ -20084,13 +20195,14 @@ WHERE road_id= @road_id";
                     string contract_image, 
                     string council_of_ministers_decision_Image, 
                     string contract_duration, 
-                    global::System.Nullable<global::System.DateTime> contract_end_date, 
+                    string contract_end_date, 
                     string nature_of_operation, 
                     string company_responsibility, 
                     string additional_gates, 
                     string right_of_way, 
                     string Description_of_the_route_from, 
-                    string Description_of_the_route_to) {
+                    string Description_of_the_route_to, 
+                    string notes) {
             if ((road_id == null)) {
                 throw new global::System.ArgumentNullException("road_id");
             }
@@ -20139,23 +20251,23 @@ WHERE road_id= @road_id";
             else {
                 this.Adapter.InsertCommand.Parameters[7].Value = ((string)(council_of_ministers_decision));
             }
-            if ((council_of_ministers_decision_Date.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[8].Value = ((System.DateTime)(council_of_ministers_decision_Date.Value));
-            }
-            else {
+            if ((council_of_ministers_decision_Date == null)) {
                 this.Adapter.InsertCommand.Parameters[8].Value = global::System.DBNull.Value;
             }
-            if ((contract_signing_date.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[9].Value = ((System.DateTime)(contract_signing_date.Value));
-            }
             else {
+                this.Adapter.InsertCommand.Parameters[8].Value = ((string)(council_of_ministers_decision_Date));
+            }
+            if ((contract_signing_date == null)) {
                 this.Adapter.InsertCommand.Parameters[9].Value = global::System.DBNull.Value;
             }
-            if ((franchise_Contract_Duration.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[10].Value = ((System.DateTime)(franchise_Contract_Duration.Value));
+            else {
+                this.Adapter.InsertCommand.Parameters[9].Value = ((string)(contract_signing_date));
+            }
+            if ((franchise_Contract_Duration == null)) {
+                this.Adapter.InsertCommand.Parameters[10].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.InsertCommand.Parameters[10].Value = global::System.DBNull.Value;
+                this.Adapter.InsertCommand.Parameters[10].Value = ((string)(franchise_Contract_Duration));
             }
             if ((number_of_exits == null)) {
                 this.Adapter.InsertCommand.Parameters[11].Value = global::System.DBNull.Value;
@@ -20211,11 +20323,11 @@ WHERE road_id= @road_id";
             else {
                 this.Adapter.InsertCommand.Parameters[19].Value = ((string)(contract_duration));
             }
-            if ((contract_end_date.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[20].Value = ((System.DateTime)(contract_end_date.Value));
+            if ((contract_end_date == null)) {
+                this.Adapter.InsertCommand.Parameters[20].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.InsertCommand.Parameters[20].Value = global::System.DBNull.Value;
+                this.Adapter.InsertCommand.Parameters[20].Value = ((string)(contract_end_date));
             }
             if ((nature_of_operation == null)) {
                 this.Adapter.InsertCommand.Parameters[21].Value = global::System.DBNull.Value;
@@ -20253,6 +20365,12 @@ WHERE road_id= @road_id";
             else {
                 this.Adapter.InsertCommand.Parameters[26].Value = ((string)(Description_of_the_route_to));
             }
+            if ((notes == null)) {
+                throw new global::System.ArgumentNullException("notes");
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[27].Value = ((string)(notes));
+            }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -20282,9 +20400,9 @@ WHERE road_id= @road_id";
                     string contract_type, 
                     string contract_status, 
                     string council_of_ministers_decision, 
-                    global::System.Nullable<global::System.DateTime> council_of_ministers_decision_Date, 
-                    global::System.Nullable<global::System.DateTime> contract_signing_date, 
-                    global::System.Nullable<global::System.DateTime> franchise_Contract_Duration, 
+                    string council_of_ministers_decision_Date, 
+                    string contract_signing_date, 
+                    string franchise_Contract_Duration, 
                     string number_of_exits, 
                     string road_length, 
                     string road_length_including_branches, 
@@ -20294,13 +20412,14 @@ WHERE road_id= @road_id";
                     string contract_image, 
                     string council_of_ministers_decision_Image, 
                     string contract_duration, 
-                    global::System.Nullable<global::System.DateTime> contract_end_date, 
+                    string contract_end_date, 
                     string nature_of_operation, 
                     string company_responsibility, 
                     string additional_gates, 
                     string right_of_way, 
                     string Description_of_the_route_from, 
                     string Description_of_the_route_to, 
+                    string notes, 
                     string Original_road_id, 
                     string Original_road_name, 
                     string Original_Toll_Booth_Count, 
@@ -20309,9 +20428,9 @@ WHERE road_id= @road_id";
                     string Original_contract_type, 
                     string Original_contract_status, 
                     string Original_council_of_ministers_decision, 
-                    global::System.Nullable<global::System.DateTime> Original_council_of_ministers_decision_Date, 
-                    global::System.Nullable<global::System.DateTime> Original_contract_signing_date, 
-                    global::System.Nullable<global::System.DateTime> Original_franchise_Contract_Duration, 
+                    string Original_council_of_ministers_decision_Date, 
+                    string Original_contract_signing_date, 
+                    string Original_franchise_Contract_Duration, 
                     string Original_number_of_exits, 
                     string Original_road_length, 
                     string Original_road_length_including_branches, 
@@ -20321,7 +20440,7 @@ WHERE road_id= @road_id";
                     string Original_contract_image, 
                     string Original_council_of_ministers_decision_Image, 
                     string Original_contract_duration, 
-                    global::System.Nullable<global::System.DateTime> Original_contract_end_date, 
+                    string Original_contract_end_date, 
                     string Original_nature_of_operation, 
                     string Original_company_responsibility, 
                     string Original_additional_gates, 
@@ -20376,23 +20495,23 @@ WHERE road_id= @road_id";
             else {
                 this.Adapter.UpdateCommand.Parameters[7].Value = ((string)(council_of_ministers_decision));
             }
-            if ((council_of_ministers_decision_Date.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[8].Value = ((System.DateTime)(council_of_ministers_decision_Date.Value));
-            }
-            else {
+            if ((council_of_ministers_decision_Date == null)) {
                 this.Adapter.UpdateCommand.Parameters[8].Value = global::System.DBNull.Value;
             }
-            if ((contract_signing_date.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[9].Value = ((System.DateTime)(contract_signing_date.Value));
-            }
             else {
+                this.Adapter.UpdateCommand.Parameters[8].Value = ((string)(council_of_ministers_decision_Date));
+            }
+            if ((contract_signing_date == null)) {
                 this.Adapter.UpdateCommand.Parameters[9].Value = global::System.DBNull.Value;
             }
-            if ((franchise_Contract_Duration.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[10].Value = ((System.DateTime)(franchise_Contract_Duration.Value));
+            else {
+                this.Adapter.UpdateCommand.Parameters[9].Value = ((string)(contract_signing_date));
+            }
+            if ((franchise_Contract_Duration == null)) {
+                this.Adapter.UpdateCommand.Parameters[10].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[10].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[10].Value = ((string)(franchise_Contract_Duration));
             }
             if ((number_of_exits == null)) {
                 this.Adapter.UpdateCommand.Parameters[11].Value = global::System.DBNull.Value;
@@ -20448,11 +20567,11 @@ WHERE road_id= @road_id";
             else {
                 this.Adapter.UpdateCommand.Parameters[19].Value = ((string)(contract_duration));
             }
-            if ((contract_end_date.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[20].Value = ((System.DateTime)(contract_end_date.Value));
+            if ((contract_end_date == null)) {
+                this.Adapter.UpdateCommand.Parameters[20].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[20].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[20].Value = ((string)(contract_end_date));
             }
             if ((nature_of_operation == null)) {
                 this.Adapter.UpdateCommand.Parameters[21].Value = global::System.DBNull.Value;
@@ -20490,219 +20609,225 @@ WHERE road_id= @road_id";
             else {
                 this.Adapter.UpdateCommand.Parameters[26].Value = ((string)(Description_of_the_route_to));
             }
+            if ((notes == null)) {
+                throw new global::System.ArgumentNullException("notes");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[27].Value = ((string)(notes));
+            }
             if ((Original_road_id == null)) {
                 throw new global::System.ArgumentNullException("Original_road_id");
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[27].Value = ((string)(Original_road_id));
+                this.Adapter.UpdateCommand.Parameters[28].Value = ((string)(Original_road_id));
             }
             if ((Original_road_name == null)) {
-                this.Adapter.UpdateCommand.Parameters[28].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[29].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[29].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[30].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[28].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[29].Value = ((string)(Original_road_name));
+                this.Adapter.UpdateCommand.Parameters[29].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[30].Value = ((string)(Original_road_name));
             }
             if ((Original_Toll_Booth_Count == null)) {
-                this.Adapter.UpdateCommand.Parameters[30].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[31].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[31].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[32].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[30].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[31].Value = ((string)(Original_Toll_Booth_Count));
+                this.Adapter.UpdateCommand.Parameters[31].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[32].Value = ((string)(Original_Toll_Booth_Count));
             }
             if ((Original_Administrative_Affiliation == null)) {
-                this.Adapter.UpdateCommand.Parameters[32].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[33].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[33].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[34].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[32].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[33].Value = ((string)(Original_Administrative_Affiliation));
+                this.Adapter.UpdateCommand.Parameters[33].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[34].Value = ((string)(Original_Administrative_Affiliation));
             }
             if ((Original_Financial_Affiliation == null)) {
-                this.Adapter.UpdateCommand.Parameters[34].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[35].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[36].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[34].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[35].Value = ((string)(Original_Financial_Affiliation));
+                this.Adapter.UpdateCommand.Parameters[35].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[36].Value = ((string)(Original_Financial_Affiliation));
             }
             if ((Original_contract_type == null)) {
-                this.Adapter.UpdateCommand.Parameters[36].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[37].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[37].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[38].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[36].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[37].Value = ((string)(Original_contract_type));
+                this.Adapter.UpdateCommand.Parameters[37].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[38].Value = ((string)(Original_contract_type));
             }
             if ((Original_contract_status == null)) {
-                this.Adapter.UpdateCommand.Parameters[38].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[39].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[39].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[40].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[38].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[39].Value = ((string)(Original_contract_status));
+                this.Adapter.UpdateCommand.Parameters[39].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[40].Value = ((string)(Original_contract_status));
             }
             if ((Original_council_of_ministers_decision == null)) {
-                this.Adapter.UpdateCommand.Parameters[40].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[41].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[41].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[42].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[40].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[41].Value = ((string)(Original_council_of_ministers_decision));
+                this.Adapter.UpdateCommand.Parameters[41].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[42].Value = ((string)(Original_council_of_ministers_decision));
             }
-            if ((Original_council_of_ministers_decision_Date.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[42].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[43].Value = ((System.DateTime)(Original_council_of_ministers_decision_Date.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[42].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[43].Value = global::System.DBNull.Value;
-            }
-            if ((Original_contract_signing_date.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[44].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[45].Value = ((System.DateTime)(Original_contract_signing_date.Value));
+            if ((Original_council_of_ministers_decision_Date == null)) {
+                this.Adapter.UpdateCommand.Parameters[43].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[44].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[44].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[45].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[43].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[44].Value = ((string)(Original_council_of_ministers_decision_Date));
             }
-            if ((Original_franchise_Contract_Duration.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[46].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[47].Value = ((System.DateTime)(Original_franchise_Contract_Duration.Value));
+            if ((Original_contract_signing_date == null)) {
+                this.Adapter.UpdateCommand.Parameters[45].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[46].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[46].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[47].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[45].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[46].Value = ((string)(Original_contract_signing_date));
+            }
+            if ((Original_franchise_Contract_Duration == null)) {
+                this.Adapter.UpdateCommand.Parameters[47].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[48].Value = global::System.DBNull.Value;
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[47].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[48].Value = ((string)(Original_franchise_Contract_Duration));
             }
             if ((Original_number_of_exits == null)) {
-                this.Adapter.UpdateCommand.Parameters[48].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[49].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[49].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[50].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[48].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[49].Value = ((string)(Original_number_of_exits));
+                this.Adapter.UpdateCommand.Parameters[49].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[50].Value = ((string)(Original_number_of_exits));
             }
             if ((Original_road_length == null)) {
-                this.Adapter.UpdateCommand.Parameters[50].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[51].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[51].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[52].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[50].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[51].Value = ((string)(Original_road_length));
+                this.Adapter.UpdateCommand.Parameters[51].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[52].Value = ((string)(Original_road_length));
             }
             if ((Original_road_length_including_branches == null)) {
-                this.Adapter.UpdateCommand.Parameters[52].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[53].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[53].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[54].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[52].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[53].Value = ((string)(Original_road_length_including_branches));
+                this.Adapter.UpdateCommand.Parameters[53].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[54].Value = ((string)(Original_road_length_including_branches));
             }
             if ((Original_number_of_operation_staff == null)) {
-                this.Adapter.UpdateCommand.Parameters[54].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[55].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[55].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[56].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[54].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[55].Value = ((string)(Original_number_of_operation_staff));
+                this.Adapter.UpdateCommand.Parameters[55].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[56].Value = ((string)(Original_number_of_operation_staff));
             }
             if ((Original_company_percentage == null)) {
-                this.Adapter.UpdateCommand.Parameters[56].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[57].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[57].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[58].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[56].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[57].Value = ((string)(Original_company_percentage));
+                this.Adapter.UpdateCommand.Parameters[57].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[58].Value = ((string)(Original_company_percentage));
             }
             if ((Original_road_authority_percentage == null)) {
-                this.Adapter.UpdateCommand.Parameters[58].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[59].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[59].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[60].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[58].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[59].Value = ((string)(Original_road_authority_percentage));
+                this.Adapter.UpdateCommand.Parameters[59].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[60].Value = ((string)(Original_road_authority_percentage));
             }
             if ((Original_contract_image == null)) {
-                this.Adapter.UpdateCommand.Parameters[60].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[61].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[61].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[62].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[60].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[61].Value = ((string)(Original_contract_image));
+                this.Adapter.UpdateCommand.Parameters[61].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[62].Value = ((string)(Original_contract_image));
             }
             if ((Original_council_of_ministers_decision_Image == null)) {
-                this.Adapter.UpdateCommand.Parameters[62].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[63].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[63].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[64].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[62].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[63].Value = ((string)(Original_council_of_ministers_decision_Image));
+                this.Adapter.UpdateCommand.Parameters[63].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[64].Value = ((string)(Original_council_of_ministers_decision_Image));
             }
             if ((Original_contract_duration == null)) {
-                this.Adapter.UpdateCommand.Parameters[64].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[65].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[65].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[66].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[64].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[65].Value = ((string)(Original_contract_duration));
+                this.Adapter.UpdateCommand.Parameters[65].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[66].Value = ((string)(Original_contract_duration));
             }
-            if ((Original_contract_end_date.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[66].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[67].Value = ((System.DateTime)(Original_contract_end_date.Value));
+            if ((Original_contract_end_date == null)) {
+                this.Adapter.UpdateCommand.Parameters[67].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[68].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[66].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[67].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[67].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[68].Value = ((string)(Original_contract_end_date));
             }
             if ((Original_nature_of_operation == null)) {
-                this.Adapter.UpdateCommand.Parameters[68].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[69].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[69].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[70].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[68].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[69].Value = ((string)(Original_nature_of_operation));
+                this.Adapter.UpdateCommand.Parameters[69].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[70].Value = ((string)(Original_nature_of_operation));
             }
             if ((Original_company_responsibility == null)) {
-                this.Adapter.UpdateCommand.Parameters[70].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[71].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[71].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[72].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[70].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[71].Value = ((string)(Original_company_responsibility));
+                this.Adapter.UpdateCommand.Parameters[71].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[72].Value = ((string)(Original_company_responsibility));
             }
             if ((Original_additional_gates == null)) {
-                this.Adapter.UpdateCommand.Parameters[72].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[73].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[73].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[74].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[72].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[73].Value = ((string)(Original_additional_gates));
+                this.Adapter.UpdateCommand.Parameters[73].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[74].Value = ((string)(Original_additional_gates));
             }
             if ((Original_right_of_way == null)) {
-                this.Adapter.UpdateCommand.Parameters[74].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[75].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[75].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[76].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[74].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[75].Value = ((string)(Original_right_of_way));
+                this.Adapter.UpdateCommand.Parameters[75].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[76].Value = ((string)(Original_right_of_way));
             }
             if ((Original_Description_of_the_route_from == null)) {
-                this.Adapter.UpdateCommand.Parameters[76].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[77].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[77].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[78].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[76].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[77].Value = ((string)(Original_Description_of_the_route_from));
+                this.Adapter.UpdateCommand.Parameters[77].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[78].Value = ((string)(Original_Description_of_the_route_from));
             }
             if ((Original_Description_of_the_route_to == null)) {
-                this.Adapter.UpdateCommand.Parameters[78].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[79].Value = global::System.DBNull.Value;
+                this.Adapter.UpdateCommand.Parameters[79].Value = ((object)(1));
+                this.Adapter.UpdateCommand.Parameters[80].Value = global::System.DBNull.Value;
             }
             else {
-                this.Adapter.UpdateCommand.Parameters[78].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[79].Value = ((string)(Original_Description_of_the_route_to));
+                this.Adapter.UpdateCommand.Parameters[79].Value = ((object)(0));
+                this.Adapter.UpdateCommand.Parameters[80].Value = ((string)(Original_Description_of_the_route_to));
             }
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
@@ -20732,9 +20857,9 @@ WHERE road_id= @road_id";
                     string contract_type, 
                     string contract_status, 
                     string council_of_ministers_decision, 
-                    global::System.Nullable<global::System.DateTime> council_of_ministers_decision_Date, 
-                    global::System.Nullable<global::System.DateTime> contract_signing_date, 
-                    global::System.Nullable<global::System.DateTime> franchise_Contract_Duration, 
+                    string council_of_ministers_decision_Date, 
+                    string contract_signing_date, 
+                    string franchise_Contract_Duration, 
                     string number_of_exits, 
                     string road_length, 
                     string road_length_including_branches, 
@@ -20744,13 +20869,14 @@ WHERE road_id= @road_id";
                     string contract_image, 
                     string council_of_ministers_decision_Image, 
                     string contract_duration, 
-                    global::System.Nullable<global::System.DateTime> contract_end_date, 
+                    string contract_end_date, 
                     string nature_of_operation, 
                     string company_responsibility, 
                     string additional_gates, 
                     string right_of_way, 
                     string Description_of_the_route_from, 
                     string Description_of_the_route_to, 
+                    string notes, 
                     string Original_road_id, 
                     string Original_road_name, 
                     string Original_Toll_Booth_Count, 
@@ -20759,9 +20885,9 @@ WHERE road_id= @road_id";
                     string Original_contract_type, 
                     string Original_contract_status, 
                     string Original_council_of_ministers_decision, 
-                    global::System.Nullable<global::System.DateTime> Original_council_of_ministers_decision_Date, 
-                    global::System.Nullable<global::System.DateTime> Original_contract_signing_date, 
-                    global::System.Nullable<global::System.DateTime> Original_franchise_Contract_Duration, 
+                    string Original_council_of_ministers_decision_Date, 
+                    string Original_contract_signing_date, 
+                    string Original_franchise_Contract_Duration, 
                     string Original_number_of_exits, 
                     string Original_road_length, 
                     string Original_road_length_including_branches, 
@@ -20771,14 +20897,14 @@ WHERE road_id= @road_id";
                     string Original_contract_image, 
                     string Original_council_of_ministers_decision_Image, 
                     string Original_contract_duration, 
-                    global::System.Nullable<global::System.DateTime> Original_contract_end_date, 
+                    string Original_contract_end_date, 
                     string Original_nature_of_operation, 
                     string Original_company_responsibility, 
                     string Original_additional_gates, 
                     string Original_right_of_way, 
                     string Original_Description_of_the_route_from, 
                     string Original_Description_of_the_route_to) {
-            return this.Update(Original_road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation, contract_type, contract_status, council_of_ministers_decision, council_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration, number_of_exits, road_length, road_length_including_branches, number_of_operation_staff, company_percentage, road_authority_percentage, contract_image, council_of_ministers_decision_Image, contract_duration, contract_end_date, nature_of_operation, company_responsibility, additional_gates, right_of_way, Description_of_the_route_from, Description_of_the_route_to, Original_road_id, Original_road_name, Original_Toll_Booth_Count, Original_Administrative_Affiliation, Original_Financial_Affiliation, Original_contract_type, Original_contract_status, Original_council_of_ministers_decision, Original_council_of_ministers_decision_Date, Original_contract_signing_date, Original_franchise_Contract_Duration, Original_number_of_exits, Original_road_length, Original_road_length_including_branches, Original_number_of_operation_staff, Original_company_percentage, Original_road_authority_percentage, Original_contract_image, Original_council_of_ministers_decision_Image, Original_contract_duration, Original_contract_end_date, Original_nature_of_operation, Original_company_responsibility, Original_additional_gates, Original_right_of_way, Original_Description_of_the_route_from, Original_Description_of_the_route_to);
+            return this.Update(Original_road_id, road_name, Toll_Booth_Count, Administrative_Affiliation, Financial_Affiliation, contract_type, contract_status, council_of_ministers_decision, council_of_ministers_decision_Date, contract_signing_date, franchise_Contract_Duration, number_of_exits, road_length, road_length_including_branches, number_of_operation_staff, company_percentage, road_authority_percentage, contract_image, council_of_ministers_decision_Image, contract_duration, contract_end_date, nature_of_operation, company_responsibility, additional_gates, right_of_way, Description_of_the_route_from, Description_of_the_route_to, notes, Original_road_id, Original_road_name, Original_Toll_Booth_Count, Original_Administrative_Affiliation, Original_Financial_Affiliation, Original_contract_type, Original_contract_status, Original_council_of_ministers_decision, Original_council_of_ministers_decision_Date, Original_contract_signing_date, Original_franchise_Contract_Duration, Original_number_of_exits, Original_road_length, Original_road_length_including_branches, Original_number_of_operation_staff, Original_company_percentage, Original_road_authority_percentage, Original_contract_image, Original_council_of_ministers_decision_Image, Original_contract_duration, Original_contract_end_date, Original_nature_of_operation, Original_company_responsibility, Original_additional_gates, Original_right_of_way, Original_Description_of_the_route_from, Original_Description_of_the_route_to);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

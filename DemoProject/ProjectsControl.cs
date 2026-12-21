@@ -636,6 +636,7 @@ namespace DemoProject
                 advancedDataGridView1.Columns["Model8File"].HeaderText = "ملف نموذج 8 أو 10";
                 advancedDataGridView1.Columns["Transaction_number"].HeaderText = "رخصة التشغيل";
                 advancedDataGridView1.Columns["Transaction_numberFile"].HeaderText = "ملف رقم المعامله";
+                advancedDataGridView1.Columns["Transaction_date"].HeaderText = "نهاية تاريخ الرخصه";
                 advancedDataGridView1.Columns["Contract_expiry_date"].HeaderText = "تاريخ انتهاء العقد";
                 //advancedDataGridView1.Columns["Total_stores"].HeaderText = "اجمالي محلات";
                 //advancedDataGridView1.Columns["Total_rented"].HeaderText = "مؤجر";
@@ -847,8 +848,27 @@ namespace DemoProject
                         project_name = p.project_name,
                         LandName = l.Island_nameNull() ? "" : l.land_name,
                         Name_Projects = p.IsName_ProjectsNull() ? "" : p.Name_Projects,
+                        Architectural_and_Structural_Board =p.IsArchitectural_and_Structural_BoardNull()?"":p.Architectural_and_Structural_Board,
                         Model8_date=p.IsModel8_dateNull() ? "":p.Model8_date,
+                        Reconciliation_Form_Stamp = p.IsReconciliation_Form_StampNull()?"":p.Reconciliation_Form_Stamp,
+
+                        Model_8_Status = p.Model_8_Status,
+                        Model8File = string.Join(" , ",
+            docsWithApprovals
+                .Where(d => d.ProjectId == p.project_id &&
+                            d.ApprovalName == "نموذج 8 أو 10")
+                .Select(d => d.Path)),
+
+                        Transaction_date = p.IsTransaction_dateNull()?"":p.Transaction_date,
                         License_Number=p.IsLicense_NumberNull()? "":p.License_Number,
+
+                        Transaction_number = p.Transaction_number,
+                        Transaction_numberFile = string.Join(" , ",
+            docsWithApprovals
+                .Where(d => d.ProjectId == p.project_id &&
+                            d.ApprovalName == "رقم المعاملة")
+                .Select(d => d.Path)),
+
                         Address = l.IsAddressNull() ? "" : l.Address,
                         Dependent_neighborhood=l.IsDependent_neighborhoodNull()? "" :l.Dependent_neighborhood,
                         GovernorateName = g.IsgovernorateNull() ? "" : g.governorate,
@@ -875,9 +895,8 @@ namespace DemoProject
 
                         consulting_Office = l.Isconsulting_OfficeNull()?"":l.consulting_Office,
                         
-                        Architectural_and_Structural_Board =p.IsArchitectural_and_Structural_BoardNull()?"":p.Architectural_and_Structural_Board,
-                        Reconciliation_Form_Stamp = p.IsReconciliation_Form_StampNull()?"":p.Reconciliation_Form_Stamp,
                         Consultant_Surveying = p.Consultant_Surveying,
+
 
                         Civil_Defense_Approval_status = p.Civil_Defense_Approval_status,
                         CivilDefenseFile = string.Join(" , ",
@@ -921,22 +940,10 @@ namespace DemoProject
                             d.ApprovalName == "الدراسة المرورية")
                 .Select(d => d.Path)),
 
-                        Model_8_Status = p.Model_8_Status,
-                        Model8File = string.Join(" , ",
-            docsWithApprovals
-                .Where(d => d.ProjectId == p.project_id &&
-                            d.ApprovalName == "نموذج 8 أو 10")
-                .Select(d => d.Path)),
-
-                        Transaction_number = p.Transaction_number,
-                        Transaction_numberFile = string.Join(" , ",
-            docsWithApprovals
-                .Where(d => d.ProjectId == p.project_id &&
-                            d.ApprovalName == "رقم المعاملة")
-                .Select(d => d.Path)),
                         Contract_expiry_date = p.Contract_expiry_date,
                         Secured_Certificate = p.IsSecured_certificateNull()?"": p.Secured_certificate
                     };
+
                 
                 var joinedList = query.OrderBy(r => int.TryParse(r.land_fk, out var n) ? n : int.MaxValue)
                     .Where(r=>r.Project_Id!="0"&&r.land_fk != "215" && r.land_fk != "216"&& r.Secured_Certificate!= "تم الغاء قطعة الارض" &&
@@ -1456,7 +1463,9 @@ namespace DemoProject
                 Name_Pro_TB.Text,
                 Civil_Study_COB.Text,
                 "x",
+                "x",
                 "x"
+
                 
                 );
             foreach (var entry in approvalFiles)
@@ -1503,6 +1512,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             Architectural_and_Structural_Board_TB.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
@@ -2432,6 +2442,10 @@ namespace DemoProject
                 x.First().IsArchitectural_and_Structural_BoardNull()
                     ? ""
                     : x.First().Architectural_and_Structural_Board;
+            Transaction_date_TB.Text =
+                x.First().IsTransaction_dateNull()
+                    ? ""
+                    : x.First().Transaction_date;
             Consultant_Surveying_COM.SelectedItem = x.First().Consultant_Surveying;
             Reconciliation_Form_Stamp_TB.Text = x.First().Reconciliation_Form_Stamp;
             Model8_date_TB.Text = x.First().Model8_date;
@@ -3027,6 +3041,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             //Architectural_and_Structural_Board_COM.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
@@ -3101,7 +3116,9 @@ namespace DemoProject
                 Civil_Study_COB.Text,
                 Model8_date_TB.Text,
                 License_Number_TB.Text,
+                Transaction_date_TB.Text,
                 serial_number_TB.Text
+
 
 
             );
@@ -3241,6 +3258,7 @@ namespace DemoProject
             Total_rented_TB.Text = "";
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
+            Transaction_date_TB.Text = "";
             //Architectural_and_Structural_Board_COM.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
@@ -3556,6 +3574,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             Architectural_and_Structural_Board_TB.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
@@ -3612,6 +3631,7 @@ namespace DemoProject
             { "تاريخ نموذج 8", "Model8_date" },
             { "الرفع المساحي الاستشاري", "Consultant_Surveying" },
             { "المكتب الاستشاري", "consulting_Office" },
+            { "تاريخ نهاية الرخصه", "Transaction_date" },
     };
         private void skyButton4_Click(object sender, EventArgs e)
         {
@@ -4306,6 +4326,7 @@ namespace DemoProject
                 newRow.Total_rented = 0;
                 newRow.Secured_certificate = "";
                 newRow.Architectural_and_Structural_Board = "";
+                newRow.Transaction_date = "";
                 newRow.Reconciliation_Form_Stamp = "";
                 newRow.Consultant_Surveying = "";
                 newRow.Name_Projects = "";
@@ -4537,6 +4558,7 @@ namespace DemoProject
                         Name_Projects = p.IsName_ProjectsNull() ? "" : p.Name_Projects,
                         Model8_date = p.IsModel8_dateNull() ? "" : p.Model8_date,
                         License_Number = p.IsLicense_NumberNull() ? "" : p.License_Number,
+                        Transaction_date_ = p.IsTransaction_dateNull() ? "" : p.Transaction_date,
 
 
                         land_fk = p.Island_fkNull() ? "" : p.land_fk,
@@ -4704,6 +4726,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             Architectural_and_Structural_Board_TB.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
@@ -4761,6 +4784,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             Architectural_and_Structural_Board_TB.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
@@ -4818,6 +4842,8 @@ namespace DemoProject
                         Name_Projects = p.IsName_ProjectsNull() ? "" : p.Name_Projects,
                         Model8_date = p.IsModel8_dateNull() ? "" : p.Model8_date,
                         License_Number = p.IsLicense_NumberNull() ? "" : p.License_Number,
+                        Transaction_date = p.IsTransaction_dateNull() ? "" : p.Transaction_date,
+
                         Address = l.IsAddressNull() ? "" : l.Address,
                         Dependent_neighborhood = l.IsDependent_neighborhoodNull() ? "" : l.Dependent_neighborhood,
                         GovernorateName = g.IsgovernorateNull() ? "" : g.governorate,
@@ -5036,6 +5062,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             Architectural_and_Structural_Board_TB.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
@@ -5094,6 +5121,7 @@ namespace DemoProject
             Total_Not_rented_TB.Text = "";
             Secured_certificate_COM.SelectedItem = -1;
             Architectural_and_Structural_Board_TB.Text = "";
+            Transaction_date_TB.Text = "";
             Reconciliation_Form_Stamp_TB.Text = "";
             Model8_date_TB.Text = "";
             License_Number_TB.Text = "";
