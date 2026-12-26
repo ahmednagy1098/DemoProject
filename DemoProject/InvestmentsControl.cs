@@ -592,7 +592,7 @@ namespace DemoProject
         #endregion
 
         #region dataTable Converter to make correct binding to the table grid view
-        public static DataTable ToDataTable<T>(IList<T> data)
+        public DataTable ToDataTable<T>(IList<T> data)
         {
             PropertyDescriptorCollection props = TypeDescriptor.GetProperties(typeof(T));
             DataTable table = new DataTable();
@@ -611,6 +611,7 @@ namespace DemoProject
                 }
                 table.Rows.Add(row);
             }
+            AddLicenseNumberColumn(table);   // جديد
 
             return table;
         }
@@ -2488,6 +2489,7 @@ namespace DemoProject
                 advancedDataGridView3.Columns["status"].HeaderText = "موقف الملحوظه";
                 advancedDataGridView3.Columns["Id"].Visible = false;
             }
+                SetupLicenseNumberColumn();
 
         }
         #endregion

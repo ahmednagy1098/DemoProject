@@ -364,6 +364,9 @@
     <Compile Include="InvestmentsControl.Designer.cs">
       <DependentUpon>InvestmentsControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="InvestmentsControl.LicenseNumber.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="MaterialStyleComboBox.cs">
       <SubType>Component</SubType>
     </Compile>
